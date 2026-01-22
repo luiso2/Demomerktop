@@ -15,24 +15,16 @@ type Props = {
   onAction: (action: string, data?: any) => void
 }
 
+// Icons matching the industry IDs from templates.js
 const industryIcons: Record<string, string> = {
-  'real-estate': '🏠',
-  'lead-generation': '🎯',
-  'ai': '🤖',
-  'email-marketing': '📧',
-  'analytics': '📊',
-  'crm': '💼',
+  'realestate': '🏠',
+  'marketing': '📈',
+  'tech': '💻',
   'hr': '👥',
-  'ecommerce': '🛒',
-  'recruitment': '💼',
   'finance': '💰',
-  'project-management': '📋',
-  'scheduling': '📅',
-  'legal': '⚖️',
+  'ecommerce': '🛍️',
+  'productivity': '📋',
   'logistics': '🚚',
-  'knowledge-base': '📚',
-  'product-management': '🚀',
-  'automation': '⚡',
 }
 
 export function WidgetCards({ data, onAction }: Props) {
@@ -44,7 +36,7 @@ export function WidgetCards({ data, onAction }: Props) {
           initial={{ opacity: 0, y: 10 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: index * 0.05 }}
-          onClick={() => onAction('select_industry', { industry: industry.id, name: industry.name })}
+          onClick={() => onAction('select_industry', { id: industry.id, name: industry.name })}
           className="flex flex-col items-center p-4 rounded-xl bg-white/90 backdrop-blur-sm
                      border border-gray-200 shadow-sm
                      hover:bg-blue-50 hover:border-blue-300 hover:shadow-md
