@@ -1,0 +1,17 @@
+ai-whatsapp-assistant: PENDING
+appointments: PENDING
+b2b-lead-hunter: PENDING
+business-analytics: PENDING
+crm-sales: PENDING
+delivery-logistics: PENDING
+ecommerce-stats: PENDING
+email-campaigns: PENDING
+finance-tracker: PENDING
+hr-management: PENDING
+job-candidates: PENDING
+legal-documents: PENDING
+product-roadmap: PENDING
+project-kanban: PENDING
+real-estate: PENDING
+resource-library: PENDING
+workflow-automation: PENDING
