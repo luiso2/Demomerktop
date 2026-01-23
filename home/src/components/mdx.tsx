@@ -7,8 +7,16 @@ import clsx from 'clsx'
 
 import { FormattedDate } from '@/components/FormattedDate'
 
-export function a(props: React.ComponentPropsWithoutRef<typeof Link>) {
-  return <Link {...props} target="_blank" rel="noopener noreferrer" />
+export function a({ href, ...props }: React.ComponentPropsWithoutRef<'a'>) {
+  // Use native <a> tag for external URLs to prevent Next.js Link routing issues
+  const isExternal = href?.startsWith('http://') || href?.startsWith('https://')
+
+  if (isExternal) {
+    return <a href={href} target="_blank" rel="noopener noreferrer" {...props} />
+  }
+
+  // Use Link for internal navigation
+  return <Link href={href || ''} {...props} />
 }
 
 type ImagePropsWithOptionalAlt = Omit<ImageProps, 'alt'> & { alt?: string }
