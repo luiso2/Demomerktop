@@ -1,5 +1,6 @@
 [build]
 builder = "NIXPACKS"
+watchPatterns = ["templates/delivery-logistics/**", "templates/shared/**"]
 
 [deploy]
 numReplicas = 1

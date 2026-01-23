@@ -1,5 +1,6 @@
 [build]
 builder = "NIXPACKS"
+watchPatterns = ["bot-app/**"]
 
 [deploy]
 numReplicas = 1

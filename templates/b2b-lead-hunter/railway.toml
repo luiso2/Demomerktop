@@ -1,5 +1,6 @@
 [build]
 builder = "NIXPACKS"
+watchPatterns = ["templates/b2b-lead-hunter/**", "templates/shared/**"]
 
 [deploy]
 numReplicas = 1

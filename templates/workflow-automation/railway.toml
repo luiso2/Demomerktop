@@ -1,5 +1,6 @@
 [build]
 builder = "NIXPACKS"
+watchPatterns = ["templates/workflow-automation/**", "templates/shared/**"]
 
 [deploy]
 numReplicas = 1
