@@ -7,10 +7,25 @@ import { Resend } from 'resend'
 import OpenAI from 'openai'
 import { templates, industries, getTemplatesByIndustry, getTemplate, searchTemplates, getAllIndustries } from './templates.js'
 
+import path from 'path'
+import { fileURLToPath } from 'url'
+
+// ES Module dirname
+const __filename = fileURLToPath(import.meta.url)
+const __dirname = path.dirname(__filename)
+
 // Initialize services
 const app = express()
 app.use(cors())
 app.use(express.json())
+
+// Serve static files from public directory
+// Note: In Docker/Railway, the app runs from /app, so public is at /app/public
+const publicPath = process.env.NODE_ENV === 'production'
+  ? path.join(process.cwd(), 'public')
+  : path.join(__dirname, '../public')
+console.log('Static files path:', publicPath)
+app.use('/static', express.static(publicPath))
 
 const PORT = process.env.PORT || 3002
 
@@ -76,48 +91,207 @@ app.post('/api/leads', async (req, res) => {
           subject: `Your access to ${finalName} - Merktop UI`,
           html: `
             <!DOCTYPE html>
-            <html>
+            <html lang="en">
             <head>
+              <meta charset="UTF-8">
+              <meta name="viewport" content="width=device-width, initial-scale=1.0">
+              <meta http-equiv="X-UA-Compatible" content="IE=edge">
+              <title>Your Demo Access - Merktop UI</title>
+              <!--[if mso]>
+              <noscript>
+                <xml>
+                  <o:OfficeDocumentSettings>
+                    <o:PixelsPerInch>96</o:PixelsPerInch>
+                  </o:OfficeDocumentSettings>
+                </xml>
+              </noscript>
+              <![endif]-->
               <style>
-                body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; background: #f4f4f4; margin: 0; padding: 20px; }
-                .container { max-width: 600px; margin: 0 auto; background: white; border-radius: 12px; overflow: hidden; box-shadow: 0 4px 6px rgba(0,0,0,0.1); }
-                .header { background: linear-gradient(135deg, #10b981, #059669); padding: 40px 20px; text-align: center; }
-                .header h1 { color: white; margin: 0; font-size: 28px; }
-                .content { padding: 40px 30px; }
-                .template-card { background: #f9fafb; border-radius: 8px; padding: 20px; margin: 20px 0; border-left: 4px solid #10b981; }
-                .btn { display: inline-block; background: #10b981; color: white; padding: 14px 28px; border-radius: 8px; text-decoration: none; font-weight: 600; margin-top: 20px; }
-                .features { margin: 15px 0; }
-                .feature { display: inline-block; background: #ecfdf5; color: #059669; padding: 4px 10px; border-radius: 20px; font-size: 12px; margin: 3px; }
-                .footer { background: #f9fafb; padding: 20px; text-align: center; color: #6b7280; font-size: 14px; }
+                /* Reset */
+                body, table, td, p, a, li { -webkit-text-size-adjust: 100%; -ms-text-size-adjust: 100%; }
+                table, td { mso-table-lspace: 0pt; mso-table-rspace: 0pt; }
+                img { -ms-interpolation-mode: bicubic; border: 0; height: auto; line-height: 100%; outline: none; text-decoration: none; }
+                body { margin: 0 !important; padding: 0 !important; width: 100% !important; }
+
+                /* Mobile */
+                @media only screen and (max-width: 600px) {
+                  .container { width: 100% !important; }
+                  .content { padding: 30px 20px !important; }
+                  .header { padding: 40px 20px !important; }
+                  .header-title { font-size: 28px !important; }
+                  .header-subtitle { font-size: 14px !important; }
+                  .template-card { padding: 20px !important; }
+                  .template-title { font-size: 20px !important; }
+                  .template-desc { font-size: 14px !important; }
+                  .btn { display: block !important; width: 100% !important; text-align: center !important; padding: 18px 24px !important; font-size: 16px !important; }
+                  .feature { font-size: 11px !important; padding: 6px 10px !important; }
+                  .footer { padding: 24px 20px !important; }
+                  .footer-text { font-size: 12px !important; }
+                  .divider { margin: 24px 0 !important; }
+                }
               </style>
             </head>
-            <body>
-              <div class="container">
-                <div class="header">
-                  <h1>Merktop UI</h1>
-                </div>
-                <div class="content">
-                  <h2>Hello!</h2>
-                  <p>Thank you for your interest in our templates. Here's your access to the demo you requested:</p>
+            <body style="margin: 0; padding: 0; background-color: #0a0a0f; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;">
+              <!-- Dark gradient background wrapper -->
+              <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="background: linear-gradient(180deg, #0a0a0f 0%, #0f172a 50%, #0a0a0f 100%);">
+                <tr>
+                  <td align="center" style="padding: 40px 16px;">
+                    <!-- Main container -->
+                    <table role="presentation" class="container" width="600" cellspacing="0" cellpadding="0" border="0" style="background: linear-gradient(145deg, #1a1a2e 0%, #16213e 100%); border-radius: 24px; overflow: hidden; box-shadow: 0 25px 50px -12px rgba(0,0,0,0.5), 0 0 0 1px rgba(255,255,255,0.05);">
 
-                  <div class="template-card">
-                    <h3 style="margin-top:0;">${finalName}</h3>
-                    <p style="color:#6b7280;">${finalDescription}</p>
-                    <div class="features">
-                      ${finalFeatures.map(f => `<span class="feature">${f}</span>`).join('') || ''}
-                    </div>
-                  </div>
+                      <!-- Hero Image Section -->
+                      <tr>
+                        <td align="center" style="padding: 0;">
+                          <img src="https://demo-controller-production.up.railway.app/static/hero-image.png" alt="Merktop - Move Beyond Update to Dominate" style="width: 100%; max-width: 600px; height: auto; display: block; border-radius: 24px 24px 0 0;" />
+                        </td>
+                      </tr>
 
-                  <a href="${finalUrl}" class="btn">View Demo Now →</a>
+                      <!-- Premium Header with Glow Effect -->
+                      <tr>
+                        <td class="header" align="center" style="padding: 40px 30px 30px; background: linear-gradient(135deg, rgba(234,179,8,0.15) 0%, rgba(168,85,247,0.1) 50%, rgba(59,130,246,0.1) 100%); position: relative;">
+                          <!-- Logo/Brand -->
+                          <table role="presentation" cellspacing="0" cellpadding="0" border="0">
+                            <tr>
+                              <td align="center">
+                                <h1 class="header-title" style="color: #ffffff; margin: 0 0 8px 0; font-size: 36px; font-weight: 800; letter-spacing: -0.5px; text-shadow: 0 2px 20px rgba(234,179,8,0.3);">MERKTOP</h1>
+                                <p class="header-subtitle" style="color: #eab308; margin: 0; font-size: 14px; font-weight: 600; letter-spacing: 4px; text-transform: uppercase;">Premium Templates</p>
+                              </td>
+                            </tr>
+                          </table>
+                        </td>
+                      </tr>
 
-                  <p style="margin-top: 30px; color: #6b7280;">
-                    Have questions? Reply to this email and we'll help you out.
-                  </p>
-                </div>
-                <div class="footer">
-                  <p>© 2024 Merktop UI - Templates for Every Industry</p>
-                </div>
-              </div>
+                      <!-- Main Content -->
+                      <tr>
+                        <td class="content" style="padding: 40px 40px;">
+                          <!-- Greeting -->
+                          <h2 style="color: #ffffff; margin: 0 0 12px 0; font-size: 26px; font-weight: 700;">Your Demo is Ready 🚀</h2>
+                          <p style="color: rgba(255,255,255,0.7); margin: 0 0 32px 0; font-size: 16px; line-height: 1.7;">
+                            Thank you for choosing Merktop. Your exclusive access to the demo template is ready below.
+                          </p>
+
+                          <!-- Divider with glow -->
+                          <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0">
+                            <tr>
+                              <td class="divider" style="padding: 16px 0;">
+                                <div style="height: 1px; background: linear-gradient(90deg, transparent 0%, rgba(234,179,8,0.5) 50%, transparent 100%);"></div>
+                              </td>
+                            </tr>
+                          </table>
+
+                          <!-- Template Card - Premium Style -->
+                          <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0">
+                            <tr>
+                              <td class="template-card" style="background: linear-gradient(145deg, rgba(255,255,255,0.08) 0%, rgba(255,255,255,0.02) 100%); border-radius: 16px; padding: 28px; border: 1px solid rgba(255,255,255,0.1); box-shadow: 0 4px 20px rgba(0,0,0,0.2);">
+                                <!-- Template badge -->
+                                <table role="presentation" cellspacing="0" cellpadding="0" border="0" style="margin-bottom: 16px;">
+                                  <tr>
+                                    <td style="background: linear-gradient(135deg, #eab308 0%, #f59e0b 100%); padding: 6px 14px; border-radius: 20px;">
+                                      <span style="color: #000000; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 1px;">Premium Template</span>
+                                    </td>
+                                  </tr>
+                                </table>
+
+                                <h3 class="template-title" style="color: #ffffff; margin: 0 0 12px 0; font-size: 24px; font-weight: 700;">${finalName}</h3>
+                                <p class="template-desc" style="color: rgba(255,255,255,0.6); margin: 0 0 20px 0; font-size: 15px; line-height: 1.6;">${finalDescription}</p>
+
+                                ${finalFeatures.length > 0 ? `
+                                <!-- Features -->
+                                <table role="presentation" cellspacing="0" cellpadding="0" border="0" style="margin-bottom: 8px;">
+                                  <tr>
+                                    <td>
+                                      ${finalFeatures.map(f => `<span class="feature" style="display: inline-block; background: rgba(234,179,8,0.15); color: #eab308; padding: 8px 14px; border-radius: 8px; font-size: 12px; margin: 4px 8px 4px 0; font-weight: 600; border: 1px solid rgba(234,179,8,0.2);">${f}</span>`).join('')}
+                                    </td>
+                                  </tr>
+                                </table>
+                                ` : ''}
+                              </td>
+                            </tr>
+                          </table>
+
+                          <!-- CTA Button - Premium Large -->
+                          <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="margin-top: 32px;">
+                            <tr>
+                              <td align="center">
+                                <table role="presentation" cellspacing="0" cellpadding="0" border="0">
+                                  <tr>
+                                    <td style="border-radius: 16px; background: linear-gradient(135deg, #eab308 0%, #f59e0b 50%, #fbbf24 100%); box-shadow: 0 15px 50px rgba(234,179,8,0.4), 0 5px 20px rgba(234,179,8,0.3), inset 0 1px 0 rgba(255,255,255,0.3);">
+                                      <a href="${finalUrl}" class="btn" style="display: inline-block; color: #000000; padding: 22px 60px; border-radius: 16px; text-decoration: none; font-weight: 800; font-size: 18px; letter-spacing: 0.5px; text-transform: uppercase;">
+                                        🚀 Access Your Demo
+                                      </a>
+                                    </td>
+                                  </tr>
+                                </table>
+                              </td>
+                            </tr>
+                          </table>
+
+                          <!-- Secondary link -->
+                          <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="margin-top: 16px;">
+                            <tr>
+                              <td align="center">
+                                <p style="color: rgba(255,255,255,0.5); margin: 0; font-size: 12px;">
+                                  Or copy this link: <a href="${finalUrl}" style="color: #eab308; text-decoration: underline;">${finalUrl}</a>
+                                </p>
+                              </td>
+                            </tr>
+                          </table>
+
+                          <!-- Pro tip for best experience -->
+                          <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="margin-top: 24px;">
+                            <tr>
+                              <td align="center" style="background: rgba(59,130,246,0.1); border: 1px solid rgba(59,130,246,0.2); border-radius: 12px; padding: 16px 20px;">
+                                <table role="presentation" cellspacing="0" cellpadding="0" border="0">
+                                  <tr>
+                                    <td style="padding-right: 12px;">
+                                      <span style="font-size: 20px;">💻</span>
+                                    </td>
+                                    <td>
+                                      <p style="color: rgba(255,255,255,0.8); margin: 0; font-size: 13px; line-height: 1.5; text-align: left;">
+                                        <strong style="color: #60a5fa;">Pro tip:</strong> For the best experience and full resolution, we recommend viewing this demo on a desktop or laptop computer.
+                                      </p>
+                                    </td>
+                                  </tr>
+                                </table>
+                              </td>
+                            </tr>
+                          </table>
+
+                          <!-- Help text -->
+                          <p style="color: rgba(255,255,255,0.5); margin: 24px 0 0 0; font-size: 14px; line-height: 1.6; text-align: center;">
+                            Questions? Just reply to this email — we're here to help.
+                          </p>
+                        </td>
+                      </tr>
+
+                      <!-- Footer -->
+                      <tr>
+                        <td class="footer" align="center" style="padding: 40px 40px; background: linear-gradient(180deg, rgba(0,0,0,0.3) 0%, rgba(0,0,0,0.5) 100%); border-top: 1px solid rgba(234,179,8,0.2);">
+                          <!-- Social proof -->
+                          <table role="presentation" cellspacing="0" cellpadding="0" border="0" style="margin-bottom: 20px;">
+                            <tr>
+                              <td align="center">
+                                <span style="display: inline-block; background: rgba(234,179,8,0.1); border: 1px solid rgba(234,179,8,0.2); color: #eab308; padding: 8px 16px; border-radius: 20px; font-size: 12px; font-weight: 600;">⭐ Trusted by 500+ businesses</span>
+                              </td>
+                            </tr>
+                          </table>
+                          <p class="footer-text" style="color: rgba(255,255,255,0.5); margin: 0 0 8px 0; font-size: 14px; font-weight: 600;">© 2025 Merktop · Premium Business Templates</p>
+                          <p style="color: rgba(255,255,255,0.4); margin: 0; font-size: 13px;">Move Beyond "Update" — Dominate Your Industry</p>
+                        </td>
+                      </tr>
+                    </table>
+
+                    <!-- Powered by badge -->
+                    <table role="presentation" cellspacing="0" cellpadding="0" border="0" style="margin-top: 24px;">
+                      <tr>
+                        <td align="center">
+                          <p style="color: rgba(255,255,255,0.4); font-size: 12px; margin: 0;">Powered by <span style="color: #eab308; font-weight: 600;">Merktop AI</span> ⚡</p>
+                        </td>
+                      </tr>
+                    </table>
+                  </td>
+                </tr>
+              </table>
             </body>
             </html>
           `

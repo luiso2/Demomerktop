@@ -15,6 +15,10 @@ RUN npm install
 # Copy source code
 COPY . .
 
+# Ensure public folder exists and has correct permissions
+RUN ls -la public/ || echo "No public folder"
+ENV NODE_ENV=production
+
 # Expose port
 EXPOSE 3002
 
