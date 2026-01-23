@@ -142,7 +142,7 @@ app.post('/api/leads', async (req, res) => {
                       <!-- Hero Image Section -->
                       <tr>
                         <td align="center" style="padding: 0;">
-                          <img src="https://demo-controller-production.up.railway.app/static/hero-image.png" alt="Merktop - Move Beyond Update to Dominate" style="width: 100%; max-width: 600px; height: auto; display: block; border-radius: 24px 24px 0 0;" />
+                          <img src="https://files.catbox.moe/2gkzi3.png" alt="Merktop - Move Beyond Update to Dominate" style="width: 100%; max-width: 600px; height: auto; display: block; border-radius: 24px 24px 0 0;" />
                         </td>
                       </tr>
 
