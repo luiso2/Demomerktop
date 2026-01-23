@@ -23,6 +23,7 @@ import {
   Check,
 } from "lucide-react";
 import { useBookmarksStore } from "@/store/bookmarks-store";
+import { useDemoNavigation } from "@/hooks/use-demo-navigation";
 import { cn } from "@/lib/utils";
 
 interface BookmarksHeaderProps {
@@ -55,8 +56,18 @@ export function BookmarksHeader({ title = "Bookmarks" }: BookmarksHeaderProps) {
     setFilterType,
   } = useBookmarksStore();
 
+  const { navigate, showSuccess } = useDemoNavigation();
+
   const currentSort = sortOptions.find((opt) => opt.value === sortBy);
   const currentFilter = filterOptions.find((opt) => opt.value === filterType);
+
+  const handleAddBookmark = () => {
+    navigate("/bookmarks/new");
+    showSuccess({
+      title: "Add Bookmark",
+      description: "Opening bookmark form...",
+    });
+  };
 
   return (
     <header className="w-full border-b">
@@ -165,7 +176,7 @@ export function BookmarksHeader({ title = "Bookmarks" }: BookmarksHeaderProps) {
             </DropdownMenuContent>
           </DropdownMenu>
 
-          <Button size="sm" className="hidden sm:flex">
+          <Button size="sm" className="hidden sm:flex" onClick={handleAddBookmark}>
             <Plus className="size-4" />
             Add Bookmark
           </Button>

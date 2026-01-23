@@ -1,0 +1,212 @@
+{
+  "catalog": {
+    "name": "Merktop UI",
+    "version": "1.0.0",
+    "description": "Business UI Templates for automated demo matching",
+    "total_templates": 17
+  },
+  "templates": [
+    {
+      "id": "real-estate",
+      "name": "Real Estate",
+      "url": "https://real-estate-production-5abe.up.railway.app",
+      "industries": ["real estate", "property management", "rentals", "inmobiliaria", "bienes raices", "alquileres"],
+      "keywords": ["properties", "listings", "apartments", "houses", "rent", "propiedades", "apartamentos", "casas"],
+      "description": "Modern rental property platform with interactive map, property listings, filters, and search.",
+      "description_es": "Plataforma moderna de propiedades con mapa interactivo, listados, filtros y búsqueda.",
+      "use_cases": ["Property listings website", "Rental management", "Real estate agency portal"],
+      "features": ["Interactive map", "Property filters", "Search", "Listings grid"]
+    },
+    {
+      "id": "b2b-lead-hunter",
+      "name": "B2B Lead Hunter",
+      "url": "https://b2b-lead-hunter-production.up.railway.app",
+      "industries": ["lead generation", "sales", "marketing", "b2b", "prospecting", "ventas", "prospeccion"],
+      "keywords": ["leads", "prospects", "pipeline", "sales funnel", "conversion", "clientes potenciales"],
+      "description": "Leads management dashboard with statistics, charts, and data table with filters.",
+      "description_es": "Dashboard de gestión de leads con estadísticas, gráficos y tabla de datos con filtros.",
+      "use_cases": ["Sales team dashboard", "Lead tracking", "B2B prospecting"],
+      "features": ["Lead statistics", "Data tables", "Filters", "Charts"]
+    },
+    {
+      "id": "ai-whatsapp-assistant",
+      "name": "AI WhatsApp Assistant",
+      "url": "https://ai-whatsapp-assistant-production.up.railway.app",
+      "industries": ["ai", "chatbot", "customer service", "automation", "whatsapp", "atencion al cliente", "automatizacion"],
+      "keywords": ["chat", "bot", "ai", "assistant", "messaging", "conversational", "asistente", "mensajeria"],
+      "description": "Modern AI chat interface with conversation history and intelligent assistant.",
+      "description_es": "Interfaz de chat AI moderna con historial de conversaciones y asistente inteligente.",
+      "use_cases": ["Customer support bot", "AI assistant interface", "WhatsApp business"],
+      "features": ["Chat history", "AI responses", "Conversation threads", "Message interface"]
+    },
+    {
+      "id": "email-campaigns",
+      "name": "Email Campaigns",
+      "url": "https://email-campaigns-production.up.railway.app",
+      "industries": ["email marketing", "marketing", "newsletters", "campaigns", "correo electronico", "campañas"],
+      "keywords": ["email", "inbox", "newsletters", "campaigns", "marketing", "correos", "boletines"],
+      "description": "Modern email client interface with inbox, folders, and email details.",
+      "description_es": "Interfaz de cliente de correo moderna con bandeja de entrada, carpetas y detalles de emails.",
+      "use_cases": ["Email marketing dashboard", "Newsletter management", "Campaign tracking"],
+      "features": ["Inbox view", "Folders", "Email details", "Campaign management"]
+    },
+    {
+      "id": "business-analytics",
+      "name": "Business Analytics",
+      "url": "https://business-analytics-production.up.railway.app",
+      "industries": ["analytics", "business intelligence", "reporting", "data", "analitica", "reportes", "inteligencia de negocios"],
+      "keywords": ["dashboard", "analytics", "charts", "reports", "metrics", "kpis", "metricas", "graficos"],
+      "description": "Modern dashboard interface with statistics, charts, people table, and recent documents.",
+      "description_es": "Dashboard moderno con estadísticas, gráficos, tabla de personas y documentos recientes.",
+      "use_cases": ["Business dashboard", "KPI tracking", "Executive reporting"],
+      "features": ["Statistics", "Charts", "Data tables", "Documents"]
+    },
+    {
+      "id": "crm-sales",
+      "name": "CRM Sales",
+      "url": "https://crm-sales-production.up.railway.app",
+      "industries": ["crm", "sales", "customer relationship", "ventas", "clientes", "relaciones"],
+      "keywords": ["crm", "deals", "pipeline", "revenue", "customers", "tratos", "ingresos", "clientes"],
+      "description": "CRM dashboard with revenue charts, lead sources, deals table with pagination, and filters.",
+      "description_es": "Dashboard CRM con gráficos de ingresos, fuentes de leads, tabla de tratos y filtros.",
+      "use_cases": ["Sales CRM", "Deal tracking", "Revenue management"],
+      "features": ["Revenue charts", "Lead sources", "Deals table", "Pagination", "Filters"]
+    },
+    {
+      "id": "hr-management",
+      "name": "HR Management",
+      "url": "https://hr-management-production-c129.up.railway.app",
+      "industries": ["hr", "human resources", "recruiting", "recursos humanos", "reclutamiento", "personal"],
+      "keywords": ["employees", "hr", "payroll", "hiring", "staff", "empleados", "nomina", "contratacion"],
+      "description": "HR dashboard with financial flow chart, employee list with filters, and layout customization.",
+      "description_es": "Dashboard de RRHH con gráfico de flujo financiero, lista de empleados y personalización.",
+      "use_cases": ["HR department", "Employee management", "Staff tracking"],
+      "features": ["Employee list", "Financial charts", "Filters", "Customizable layout"]
+    },
+    {
+      "id": "ecommerce-stats",
+      "name": "E-commerce Stats",
+      "url": "https://ecommerce-stats-production.up.railway.app",
+      "industries": ["ecommerce", "retail", "online store", "comercio electronico", "tienda online", "ventas online"],
+      "keywords": ["ecommerce", "sales", "products", "orders", "store", "productos", "pedidos", "tienda"],
+      "description": "Dashboard with workgroups, multi-line leads chart, top performers, and lead management table.",
+      "description_es": "Dashboard con grupos de trabajo, gráficos de leads, mejores vendedores y gestión de leads.",
+      "use_cases": ["E-commerce dashboard", "Online store analytics", "Sales tracking"],
+      "features": ["Sales charts", "Top performers", "Workgroups", "Lead management"]
+    },
+    {
+      "id": "job-candidates",
+      "name": "Job Candidates",
+      "url": "https://job-candidates-production.up.railway.app",
+      "industries": ["recruitment", "hiring", "jobs", "staffing", "reclutamiento", "empleo", "contratacion"],
+      "keywords": ["candidates", "jobs", "hiring", "recruitment", "applications", "candidatos", "vacantes", "solicitudes"],
+      "description": "Employee/candidate management dashboard with statistics, hire/exit charts, and data table.",
+      "description_es": "Dashboard de gestión de candidatos con estadísticas, gráficos de contratación y tabla de datos.",
+      "use_cases": ["Recruitment platform", "Job board admin", "Candidate tracking"],
+      "features": ["Candidate statistics", "Hire/exit charts", "Data table", "Filtering"]
+    },
+    {
+      "id": "finance-tracker",
+      "name": "Finance Tracker",
+      "url": "https://finance-tracker-production-4f8d.up.railway.app",
+      "industries": ["finance", "accounting", "payroll", "finanzas", "contabilidad", "nomina"],
+      "keywords": ["finance", "expenses", "payroll", "budget", "money", "gastos", "presupuesto", "dinero"],
+      "description": "Payroll management dashboard with expense charts, filters, and data table.",
+      "description_es": "Dashboard de gestión de nómina con gráficos de gastos, filtros y tabla de datos.",
+      "use_cases": ["Finance department", "Expense tracking", "Payroll management"],
+      "features": ["Expense charts", "Payroll data", "Filters", "Data export"]
+    },
+    {
+      "id": "project-kanban",
+      "name": "Project Kanban",
+      "url": "https://project-kanban-production.up.railway.app",
+      "industries": ["project management", "agile", "software", "gestion de proyectos", "desarrollo"],
+      "keywords": ["kanban", "tasks", "projects", "agile", "scrum", "tareas", "proyectos", "sprints"],
+      "description": "Task management dashboard with statistics, charts, and kanban board.",
+      "description_es": "Dashboard de gestión de tareas con estadísticas, gráficos y tablero kanban.",
+      "use_cases": ["Project management", "Task tracking", "Agile teams"],
+      "features": ["Kanban board", "Task statistics", "Charts", "Drag and drop"]
+    },
+    {
+      "id": "appointments",
+      "name": "Appointments",
+      "url": "https://appointments-production-43fd.up.railway.app",
+      "industries": ["scheduling", "healthcare", "legal", "consulting", "citas", "salud", "legal", "consultoria"],
+      "keywords": ["calendar", "appointments", "scheduling", "booking", "meetings", "calendario", "citas", "reservas"],
+      "description": "Modern calendar interface with week view, event management, and scheduling.",
+      "description_es": "Interfaz de calendario moderna con vista semanal, gestión de eventos y programación.",
+      "use_cases": ["Appointment booking", "Calendar management", "Meeting scheduling"],
+      "features": ["Week view", "Event management", "Scheduling", "Time slots"]
+    },
+    {
+      "id": "legal-documents",
+      "name": "Legal Documents",
+      "url": "https://legal-documents-production.up.railway.app",
+      "industries": ["legal", "law firm", "documents", "legal", "abogados", "documentos", "contratos"],
+      "keywords": ["documents", "files", "legal", "contracts", "storage", "documentos", "archivos", "contratos"],
+      "description": "Modern file manager with folders, storage overview, file grid/list view, and navigation.",
+      "description_es": "Gestor de archivos moderno con carpetas, vista de almacenamiento y navegación.",
+      "use_cases": ["Document management", "Legal file storage", "Contract repository"],
+      "features": ["File manager", "Folders", "Storage overview", "Grid/List view"]
+    },
+    {
+      "id": "delivery-logistics",
+      "name": "Delivery Logistics",
+      "url": "https://delivery-logistics-production.up.railway.app",
+      "industries": ["logistics", "delivery", "transportation", "shipping", "logistica", "entregas", "transporte"],
+      "keywords": ["maps", "delivery", "routes", "tracking", "logistics", "mapas", "rutas", "rastreo"],
+      "description": "Maps dashboard with location search, favorites, recents, and interactive map controls.",
+      "description_es": "Dashboard de mapas con búsqueda de ubicación, favoritos y controles interactivos.",
+      "use_cases": ["Delivery tracking", "Route planning", "Logistics management"],
+      "features": ["Interactive maps", "Location search", "Favorites", "Route controls"]
+    },
+    {
+      "id": "resource-library",
+      "name": "Resource Library",
+      "url": "https://resource-library-production-704a.up.railway.app",
+      "industries": ["knowledge base", "documentation", "learning", "base de conocimiento", "documentacion", "aprendizaje"],
+      "keywords": ["bookmarks", "resources", "library", "knowledge", "links", "recursos", "biblioteca", "enlaces"],
+      "description": "Bookmarks manager with collections, tags, favorites, archive, and trash.",
+      "description_es": "Gestor de marcadores con colecciones, etiquetas, favoritos, archivo y papelera.",
+      "use_cases": ["Knowledge management", "Resource collection", "Link library"],
+      "features": ["Collections", "Tags", "Favorites", "Archive", "Search"]
+    },
+    {
+      "id": "product-roadmap",
+      "name": "Product Roadmap",
+      "url": "https://product-roadmap-production.up.railway.app",
+      "industries": ["product management", "startups", "software", "gestion de producto", "startups", "desarrollo"],
+      "keywords": ["roadmap", "timeline", "product", "milestones", "planning", "hitos", "planificacion"],
+      "description": "Timeline interface for managing projects and product development.",
+      "description_es": "Interfaz de línea de tiempo para gestión de proyectos y desarrollo de producto.",
+      "use_cases": ["Product planning", "Roadmap visualization", "Milestone tracking"],
+      "features": ["Timeline view", "Milestones", "Project phases", "Progress tracking"]
+    },
+    {
+      "id": "workflow-automation",
+      "name": "Workflow Automation",
+      "url": "https://workflow-automation-production-17ab.up.railway.app",
+      "industries": ["automation", "workflows", "operations", "automatizacion", "flujos de trabajo", "operaciones"],
+      "keywords": ["workflow", "automation", "tasks", "processes", "boards", "flujos", "procesos", "tableros"],
+      "description": "Simple board interface for managing automated workflows and tasks.",
+      "description_es": "Interfaz de tablero simple para gestión de flujos de trabajo automatizados.",
+      "use_cases": ["Workflow management", "Process automation", "Task boards"],
+      "features": ["Task boards", "Workflow management", "Automation", "Process tracking"]
+    }
+  ],
+  "matching_guide": {
+    "how_to_use": "Use the 'industries' and 'keywords' arrays to match user input. Support both English and Spanish.",
+    "example_queries": [
+      {"input": "I have a real estate business", "match": "real-estate"},
+      {"input": "Necesito un CRM para ventas", "match": "crm-sales"},
+      {"input": "Looking for HR software", "match": "hr-management"},
+      {"input": "Tengo una tienda online", "match": "ecommerce-stats"},
+      {"input": "I need a chatbot interface", "match": "ai-whatsapp-assistant"}
+    ],
+    "response_template": {
+      "single_match": "Based on your industry, I recommend: {template.name}. View demo: {template.url}",
+      "multiple_matches": "I found {count} templates that could work for you: {template_list}",
+      "no_match": "I don't have an exact match, but here are some popular options: {popular_templates}"
+    }
+  }
+}

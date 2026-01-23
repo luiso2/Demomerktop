@@ -9,6 +9,7 @@ import {
 } from "@/components/ui/dropdown-menu";
 import { ChevronDown, Plus, Download, Upload } from "lucide-react";
 import { useLeadsStore, DateFilter } from "@/store/leads-store";
+import { useDemoNavigation } from "@/hooks/use-demo-navigation";
 
 const dateFilterLabels: Record<DateFilter, string> = {
   all: "All Time",
@@ -21,6 +22,43 @@ const dateFilterLabels: Record<DateFilter, string> = {
 
 export function FilterSection() {
   const { dateFilter, setDateFilter } = useLeadsStore();
+  const { navigate, showSuccess, downloadFile } = useDemoNavigation();
+
+  const handleImportLeads = () => {
+    showSuccess({
+      title: "Import Leads",
+      description: "Opening import dialog...",
+    });
+    navigate("/leads/import");
+  };
+
+  const handleExportCSV = () => {
+    const demoData = {
+      exported_at: new Date().toISOString(),
+      format: "CSV",
+      total_leads: 156,
+      columns: ["name", "email", "company", "score", "status"],
+    };
+    downloadFile("leads-export-csv", demoData);
+  };
+
+  const handleExportExcel = () => {
+    const demoData = {
+      exported_at: new Date().toISOString(),
+      format: "Excel",
+      total_leads: 156,
+      sheets: ["Leads", "Analytics", "Summary"],
+    };
+    downloadFile("leads-export-excel", demoData);
+  };
+
+  const handleCreateNew = () => {
+    navigate("/leads/new");
+    showSuccess({
+      title: "New Lead",
+      description: "Opening new lead form...",
+    });
+  };
 
   return (
     <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
@@ -53,22 +91,25 @@ export function FilterSection() {
             </Button>
           </DropdownMenuTrigger>
           <DropdownMenuContent align="end">
-            <DropdownMenuItem>
+            <DropdownMenuItem onClick={handleImportLeads}>
               <Upload className="size-4 mr-2" />
               Import Leads
             </DropdownMenuItem>
-            <DropdownMenuItem>
+            <DropdownMenuItem onClick={handleExportCSV}>
               <Download className="size-4 mr-2" />
               Export to CSV
             </DropdownMenuItem>
-            <DropdownMenuItem>
+            <DropdownMenuItem onClick={handleExportExcel}>
               <Download className="size-4 mr-2" />
               Export to Excel
             </DropdownMenuItem>
           </DropdownMenuContent>
         </DropdownMenu>
 
-        <Button className="gap-2 bg-foreground text-background hover:bg-foreground/90">
+        <Button
+          className="gap-2 bg-foreground text-background hover:bg-foreground/90"
+          onClick={handleCreateNew}
+        >
           <Plus className="size-4" />
           <span>Create New</span>
         </Button>
@@ -76,4 +117,3 @@ export function FilterSection() {
     </div>
   );
 }
-

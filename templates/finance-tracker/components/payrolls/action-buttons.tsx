@@ -9,11 +9,49 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
+import { useDemoNavigation } from "@/hooks/use-demo-navigation";
 
 export function ActionButtons() {
+  const { navigate, showSuccess, downloadFile } = useDemoNavigation();
+
+  const handleExport = () => {
+    const demoData = {
+      exported_at: new Date().toISOString(),
+      type: "payrolls",
+      total_amount: 125000,
+      employees_paid: 32,
+      period: "January 2025",
+    };
+    downloadFile("payroll-export", demoData);
+  };
+
+  const handleNewPayroll = () => {
+    navigate("/payrolls/new");
+    showSuccess({
+      title: "New Payroll",
+      description: "Opening new payroll form...",
+    });
+  };
+
+  const handleBulkImport = () => {
+    showSuccess({
+      title: "Bulk Import",
+      description: "Opening import dialog...",
+    });
+    navigate("/payrolls/import");
+  };
+
+  const handleSchedulePayroll = () => {
+    showSuccess({
+      title: "Schedule Payroll",
+      description: "Opening scheduler...",
+    });
+    navigate("/payrolls/schedule");
+  };
+
   return (
     <div className="flex items-center gap-3">
-      <Button variant="outline" size="sm" className="gap-2">
+      <Button variant="outline" size="sm" className="gap-2" onClick={handleExport}>
         <FileOutput className="size-4" />
         Export
       </Button>
@@ -30,16 +68,16 @@ export function ActionButtons() {
           </Button>
         </DropdownMenuTrigger>
         <DropdownMenuContent align="end" className="w-48">
-          <DropdownMenuItem>
+          <DropdownMenuItem onClick={handleNewPayroll}>
             <Plus className="size-4 mr-2" />
             New Payroll
           </DropdownMenuItem>
-          <DropdownMenuItem>
+          <DropdownMenuItem onClick={handleBulkImport}>
             <Plus className="size-4 mr-2" />
             Bulk Import
           </DropdownMenuItem>
           <DropdownMenuSeparator />
-          <DropdownMenuItem>
+          <DropdownMenuItem onClick={handleSchedulePayroll}>
             <Plus className="size-4 mr-2" />
             Schedule Payroll
           </DropdownMenuItem>
@@ -48,4 +86,3 @@ export function ActionButtons() {
     </div>
   );
 }
-

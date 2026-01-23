@@ -8,7 +8,8 @@ import { WidgetPills } from './WidgetPills'
 import { WidgetGrid } from './WidgetGrid'
 import { DemoPreview } from './DemoPreview'
 import { EmailCapture } from './EmailCapture'
-import { api } from '../../lib/api'
+import { ProductTour, ProductTourStyles } from './ProductTour'
+import { templates, getTemplatesByIndustry, getAllIndustries } from '@/lib/templates'
 
 type Message = {
   id: string
@@ -20,23 +21,11 @@ type Message = {
   }
 }
 
-// Real industries that exist in the database (17 templates across 8 industries)
-const REAL_INDUSTRIES = [
-  { id: 'realestate', name: 'Real Estate', icon: '🏠', count: 1 },
-  { id: 'marketing', name: 'Marketing & Sales', icon: '📈', count: 3 },
-  { id: 'tech', name: 'Tech & AI', icon: '💻', count: 3 },
-  { id: 'hr', name: 'HR & Recruiting', icon: '👥', count: 2 },
-  { id: 'finance', name: 'Finance', icon: '💰', count: 1 },
-  { id: 'ecommerce', name: 'E-commerce', icon: '🛍️', count: 1 },
-  { id: 'productivity', name: 'Productivity', icon: '📋', count: 5 },
-  { id: 'logistics', name: 'Logistics', icon: '🚚', count: 1 },
-]
-
 const initialMessages: Message[] = [
   {
     id: '1',
     type: 'bot',
-    content: 'Hi! 👋 I\'m the Merktop UI assistant. I\'ll help you find the perfect template for your business.',
+    content: 'Hello! 👋 I\'m the Merktop UI assistant. I\'ll help you find the perfect template for your business.',
   },
   {
     id: '2',
@@ -45,9 +34,8 @@ const initialMessages: Message[] = [
     widget: {
       type: 'pills',
       data: [
-        { id: 'explore', label: '🔍 Browse all industries', action: 'explore_all' },
+        { id: 'explore', label: '🔍 Explore all industries', action: 'explore_all' },
         { id: 'guide', label: '🎯 Guide me to my industry', action: 'guide_me' },
-        { id: 'search', label: '🔎 Search templates', action: 'search_templates' },
       ]
     }
   }
@@ -56,25 +44,8 @@ const initialMessages: Message[] = [
 export function ChatBot() {
   const [messages, setMessages] = useState<Message[]>(initialMessages)
   const [isTyping, setIsTyping] = useState(false)
-  const [industries, setIndustries] = useState<any[]>([])
+  const [currentFlow, setCurrentFlow] = useState<'initial' | 'exploring' | 'guiding' | 'demo'>('initial')
   const messagesEndRef = useRef<HTMLDivElement>(null)
-
-  // Fetch industries on mount
-  useEffect(() => {
-    fetchIndustries()
-  }, [])
-
-  const fetchIndustries = async () => {
-    try {
-      const response = await fetch(`${api.baseUrl}/api/industries`)
-      if (response.ok) {
-        const data = await response.json()
-        setIndustries(data)
-      }
-    } catch (error) {
-      console.log('Using fallback industries')
-    }
-  }
 
   const scrollToBottom = () => {
     messagesEndRef.current?.scrollIntoView({ behavior: 'smooth' })
@@ -106,18 +77,19 @@ export function ChatBot() {
   const handleWidgetAction = async (action: string, data?: any) => {
     switch (action) {
       case 'explore_all':
-        addMessage({ type: 'user', content: 'I want to browse all industries' })
+        addMessage({ type: 'user', content: 'I want to explore all industries' })
+        setCurrentFlow('exploring')
         await simulateBotResponse([
           {
             type: 'bot',
-            content: 'Great choice! Here are all the industries we cover (17 templates):',
+            content: 'Excellent choice! Here are all the industries we cover:',
           },
           {
             type: 'bot',
             content: '',
             widget: {
               type: 'cards',
-              data: industries.length > 0 ? industries : REAL_INDUSTRIES
+              data: getAllIndustries()
             }
           }
         ])
@@ -125,103 +97,163 @@ export function ChatBot() {
 
       case 'guide_me':
         addMessage({ type: 'user', content: 'Help me find my industry' })
+        setCurrentFlow('guiding')
         await simulateBotResponse({
           type: 'bot',
-          content: 'What best describes your business?',
+          content: 'What sector does your business mainly operate in?',
           widget: {
             type: 'pills',
             data: [
-              { id: 'tech', label: '💻 Tech & AI', action: 'show_tech' },
-              { id: 'marketing', label: '📈 Marketing & Sales', action: 'show_marketing' },
-              { id: 'productivity', label: '📋 Productivity', action: 'show_productivity' },
-              { id: 'other', label: '🔍 Show all options', action: 'explore_all' },
+              { id: 'tech', label: '💻 Technology', action: 'sector_tech' },
+              { id: 'services', label: '🏢 Services', action: 'sector_services' },
+              { id: 'retail', label: '🛒 Retail/Sales', action: 'sector_retail' },
+              { id: 'health', label: '🏥 Health', action: 'sector_health' },
             ]
           }
         })
         break
 
-      case 'search_templates':
-        addMessage({ type: 'user', content: 'I want to search for templates' })
+      case 'sector_tech':
+        addMessage({ type: 'user', content: 'Technology' })
         await simulateBotResponse({
           type: 'bot',
-          content: 'What type of feature are you looking for?',
+          content: 'What type of technology solution do you need?',
           widget: {
             type: 'pills',
             data: [
-              { id: 'dashboard', label: '📊 Dashboard & Analytics', action: 'search_dashboard' },
-              { id: 'kanban', label: '📋 Task Management', action: 'search_kanban' },
-              { id: 'charts', label: '📈 Charts & Reports', action: 'search_charts' },
-              { id: 'calendar', label: '📅 Calendar & Scheduling', action: 'search_calendar' },
+              { id: 'ai', label: '🤖 AI/Chatbots', action: 'show_ai' },
+              { id: 'saas', label: '💻 SaaS/Software', action: 'show_saas' },
+              { id: 'tech', label: '⚡ Technology', action: 'show_tech' },
             ]
           }
         })
         break
 
-      // Industry handlers - using REAL industries from database
+      case 'sector_services':
+        addMessage({ type: 'user', content: 'Services' })
+        await simulateBotResponse({
+          type: 'bot',
+          content: 'What type of services do you offer?',
+          widget: {
+            type: 'pills',
+            data: [
+              { id: 'legal', label: '⚖️ Legal', action: 'show_legal' },
+              { id: 'finance', label: '💰 Finance/Insurance', action: 'show_finance' },
+              { id: 'home', label: '🏠 Home Services', action: 'show_home_services' },
+              { id: 'creative', label: '🎨 Creative/Events', action: 'show_creative' },
+            ]
+          }
+        })
+        break
+
+      case 'sector_retail':
+        addMessage({ type: 'user', content: 'Retail/Sales' })
+        await simulateBotResponse({
+          type: 'bot',
+          content: 'What type of retail business?',
+          widget: {
+            type: 'pills',
+            data: [
+              { id: 'ecommerce', label: '🛒 E-commerce', action: 'show_ecommerce' },
+              { id: 'beauty', label: '💇 Beauty/Wellness', action: 'show_beauty' },
+              { id: 'automotive', label: '🚗 Automotive', action: 'show_automotive' },
+              { id: 'fitness', label: '🏋️ Fitness/Sports', action: 'show_fitness' },
+            ]
+          }
+        })
+        break
+
+      case 'sector_health':
+        addMessage({ type: 'user', content: 'Health' })
+        await simulateBotResponse({
+          type: 'bot',
+          content: 'What type of health business?',
+          widget: {
+            type: 'pills',
+            data: [
+              { id: 'health', label: '🏥 Medical/Pharmacy', action: 'show_health' },
+              { id: 'beauty', label: '💇 Beauty/Spa', action: 'show_beauty' },
+              { id: 'fitness', label: '🏋️ Fitness/Gym', action: 'show_fitness' },
+            ]
+          }
+        })
+        break
+
+      case 'show_ai':
+      case 'show_saas':
       case 'show_tech':
-        addMessage({ type: 'user', content: 'Tech & AI' })
-        await showIndustryTemplates('tech', 'Tech & AI')
-        break
-
-      case 'show_marketing':
-        addMessage({ type: 'user', content: 'Marketing & Sales' })
-        await showIndustryTemplates('marketing', 'Marketing & Sales')
-        break
-
-      case 'show_productivity':
-        addMessage({ type: 'user', content: 'Productivity' })
-        await showIndustryTemplates('productivity', 'Productivity')
-        break
-
-      case 'show_hr':
-        addMessage({ type: 'user', content: 'HR & Recruiting' })
-        await showIndustryTemplates('hr', 'HR & Recruiting')
-        break
-
+      case 'show_legal':
       case 'show_finance':
-        addMessage({ type: 'user', content: 'Finance' })
-        await showIndustryTemplates('finance', 'Finance')
-        break
-
+      case 'show_home_services':
+      case 'show_creative':
       case 'show_ecommerce':
-        addMessage({ type: 'user', content: 'E-commerce' })
-        await showIndustryTemplates('ecommerce', 'E-commerce')
-        break
+      case 'show_beauty':
+      case 'show_automotive':
+      case 'show_fitness':
+      case 'show_health':
+      case 'show_real_estate':
+      case 'show_entertainment':
+        const industryMap: Record<string, string> = {
+          'show_ai': 'ai',
+          'show_saas': 'saas',
+          'show_tech': 'tech',
+          'show_legal': 'legal',
+          'show_finance': 'finance',
+          'show_home_services': 'home services',
+          'show_creative': 'creative',
+          'show_ecommerce': 'ecommerce',
+          'show_beauty': 'beauty',
+          'show_automotive': 'automotive',
+          'show_fitness': 'fitness',
+          'show_health': 'health',
+          'show_real_estate': 'real estate',
+          'show_entertainment': 'entertainment',
+        }
+        const industry = industryMap[action]
+        const matchedTemplates = getTemplatesByIndustry(industry)
 
-      case 'show_realestate':
-        addMessage({ type: 'user', content: 'Real Estate' })
-        await showIndustryTemplates('realestate', 'Real Estate')
-        break
+        addMessage({ type: 'user', content: `Show ${industry}` })
+        setCurrentFlow('demo')
 
-      case 'show_logistics':
-        addMessage({ type: 'user', content: 'Logistics' })
-        await showIndustryTemplates('logistics', 'Logistics')
-        break
-
-      // Search handlers - using features that exist in templates
-      case 'search_dashboard':
-        addMessage({ type: 'user', content: 'Dashboard & Analytics' })
-        await searchAndShowTemplates('dashboard')
-        break
-
-      case 'search_kanban':
-        addMessage({ type: 'user', content: 'Task Management' })
-        await searchAndShowTemplates('kanban')
-        break
-
-      case 'search_charts':
-        addMessage({ type: 'user', content: 'Charts & Reports' })
-        await searchAndShowTemplates('charts')
-        break
-
-      case 'search_calendar':
-        addMessage({ type: 'user', content: 'Calendar & Scheduling' })
-        await searchAndShowTemplates('calendar')
+        await simulateBotResponse([
+          {
+            type: 'bot',
+            content: `Perfect! I found ${matchedTemplates.length} template(s) for you:`,
+          },
+          {
+            type: 'bot',
+            content: '',
+            widget: {
+              type: 'grid',
+              data: matchedTemplates
+            }
+          }
+        ])
         break
 
       case 'select_industry':
-        addMessage({ type: 'user', content: `View ${data.name}` })
-        await showIndustryTemplates(data.id, data.name)
+        if (!data?.industry) {
+          console.error('select_industry: missing industry data')
+          break
+        }
+        const selectedTemplates = getTemplatesByIndustry(data.industry)
+        addMessage({ type: 'user', content: `View ${data.name || data.industry}` })
+        setCurrentFlow('demo')
+
+        await simulateBotResponse([
+          {
+            type: 'bot',
+            content: `Here are the templates for ${data.name || data.industry}:`,
+          },
+          {
+            type: 'bot',
+            content: '',
+            widget: {
+              type: 'grid',
+              data: selectedTemplates
+            }
+          }
+        ])
         break
 
       case 'view_demo':
@@ -258,7 +290,7 @@ export function ChatBot() {
         addMessage({ type: 'user', content: 'Just view demo' })
         await simulateBotResponse({
           type: 'bot',
-          content: 'No problem. Here\'s the demo:',
+          content: 'No problem! Here\'s the demo:',
           widget: {
             type: 'demo',
             data: data
@@ -266,28 +298,17 @@ export function ChatBot() {
         })
         break
 
-      case 'request_email_link':
-        await simulateBotResponse({
-          type: 'bot',
-          content: '',
-          widget: {
-            type: 'email',
-            data: data
-          }
-        })
-        break
-
       case 'back_to_start':
         addMessage({ type: 'user', content: 'Back to start' })
+        setCurrentFlow('initial')
         await simulateBotResponse({
           type: 'bot',
           content: 'How would you like to continue?',
           widget: {
             type: 'pills',
             data: [
-              { id: 'explore', label: '🔍 Browse all industries', action: 'explore_all' },
+              { id: 'explore', label: '🔍 Explore all industries', action: 'explore_all' },
               { id: 'guide', label: '🎯 Guide me to my industry', action: 'guide_me' },
-              { id: 'search', label: '🔎 Search templates', action: 'search_templates' },
             ]
           }
         })
@@ -295,127 +316,41 @@ export function ChatBot() {
     }
   }
 
-  const showIndustryTemplates = async (industryId: string, industryName: string) => {
-    const templates = await fetchTemplatesByIndustry(industryId)
-
-    if (templates.length === 0) {
-      // No templates found - offer alternatives
-      await simulateBotResponse({
-        type: 'bot',
-        content: `I don't have templates specifically for "${industryName}" yet, but I have many related options. Let me show you all available templates:`,
-        widget: {
-          type: 'cards',
-          data: industries.length > 0 ? industries : REAL_INDUSTRIES
-        }
-      })
-    } else {
-      await simulateBotResponse([
-        {
-          type: 'bot',
-          content: `Perfect! Found ${templates.length} template(s) for ${industryName}:`,
-        },
-        {
-          type: 'bot',
-          content: '',
-          widget: {
-            type: 'grid',
-            data: templates
-          }
-        }
-      ])
-    }
-  }
-
-  const searchAndShowTemplates = async (query: string) => {
-    try {
-      const response = await fetch(`${api.baseUrl}/api/templates/search?q=${query}`)
-      if (response.ok) {
-        const templates = await response.json()
-
-        if (templates.length === 0) {
-          // No results - offer to browse all industries
-          await simulateBotResponse({
-            type: 'bot',
-            content: `I didn't find templates matching "${query}", but here are all our industries with great options:`,
-            widget: {
-              type: 'cards',
-              data: industries.length > 0 ? industries : REAL_INDUSTRIES
-            }
-          })
-        } else {
-          await simulateBotResponse([
-            {
-              type: 'bot',
-              content: `Found ${templates.length} template(s) matching "${query}":`,
-            },
-            {
-              type: 'bot',
-              content: '',
-              widget: {
-                type: 'grid',
-                data: templates
-              }
-            }
-          ])
-        }
-      } else {
-        throw new Error('Search failed')
-      }
-    } catch (error) {
-      await simulateBotResponse({
-        type: 'bot',
-        content: 'Let me show you all available options instead:',
-        widget: {
-          type: 'cards',
-          data: industries.length > 0 ? industries : REAL_INDUSTRIES
-        }
-      })
-    }
-  }
-
-  const fetchTemplatesByIndustry = async (industryId: string) => {
-    try {
-      const response = await fetch(`${api.baseUrl}/api/templates/industry/${industryId}`)
-      if (response.ok) {
-        return await response.json()
-      }
-    } catch (error) {
-      console.log('Failed to fetch templates')
-    }
-    return []
-  }
-
   return (
     <div className="fixed inset-0 flex flex-col">
-      {/* Background with blur - Green theme */}
-      <div className="absolute inset-0 bg-gradient-to-br from-emerald-50 via-white to-green-50">
-        <div className="absolute inset-0 backdrop-blur-3xl" />
-        <div className="absolute top-20 left-20 w-72 h-72 bg-emerald-200 rounded-full mix-blend-multiply filter blur-3xl opacity-30 animate-pulse" />
-        <div className="absolute bottom-20 right-20 w-72 h-72 bg-green-200 rounded-full mix-blend-multiply filter blur-3xl opacity-30 animate-pulse" />
-        <div className="absolute top-1/2 left-1/2 w-72 h-72 bg-yellow-200 rounded-full mix-blend-multiply filter blur-3xl opacity-20 animate-pulse" />
+      {/* Background Image */}
+      <div
+        className="absolute inset-0 bg-cover bg-center bg-no-repeat"
+        style={{ backgroundImage: 'url(/background.png)' }}
+      >
+        <div className="absolute inset-0 bg-black/20" />
       </div>
 
+      {/* Product Tour */}
+      <ProductTour />
+      <ProductTourStyles />
+
       {/* Header */}
-      <header className="relative z-10 flex items-center justify-between px-6 py-4">
-        <div className="flex items-center gap-3">
+      <header data-tour="chat-header" className="relative z-10 flex items-center justify-between px-6 py-4">
+        <a href="https://merktop.com" target="_blank" rel="noopener noreferrer" className="flex items-center gap-3 hover:opacity-80 transition-opacity">
           <img
             src="/logo.png"
             alt="Merktop"
-            className="h-10 w-10 rounded-xl shadow-lg"
+            className="h-10 w-10 rounded-xl shadow-lg object-contain"
           />
           <div>
-            <h1 className="text-lg font-semibold text-gray-900">Merktop UI</h1>
-            <p className="text-xs text-gray-500">AI Template Commander</p>
+            <h1 className="text-lg font-semibold text-white">Merktop</h1>
+            <p className="text-xs text-white/70">AI Template Assistant</p>
           </div>
-        </div>
+        </a>
         <div className="flex items-center gap-2">
-          <span className="flex h-2 w-2 rounded-full bg-emerald-400 animate-pulse" />
-          <span className="text-sm text-gray-600">Online</span>
+          <span className="flex h-2 w-2 rounded-full bg-green-400 animate-pulse" />
+          <span className="text-sm text-white">Online</span>
         </div>
       </header>
 
       {/* Chat Messages */}
-      <main className="relative z-10 flex-1 overflow-y-auto px-4 pb-4">
+      <main data-tour="chat-messages" className="relative z-10 flex-1 overflow-y-auto px-4 pb-4">
         <div className="mx-auto max-w-3xl space-y-4 py-4">
           <AnimatePresence>
             {messages.map((message) => (
@@ -483,12 +418,17 @@ export function ChatBot() {
       {/* Footer */}
       <footer className="relative z-10 border-t border-gray-200/50 bg-white/50 backdrop-blur-xl px-6 py-4">
         <div className="mx-auto max-w-3xl flex items-center justify-between">
-          <p className="text-xs text-gray-500">
-            Powered by Merktop AI
-          </p>
+          <a
+            href="https://merktop.com"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="text-xs text-black hover:text-gray-700 transition-colors"
+          >
+            Powered by <span className="font-semibold">Merktop</span>
+          </a>
           <button
             onClick={() => handleWidgetAction('back_to_start')}
-            className="text-xs text-emerald-600 hover:text-emerald-700 font-medium"
+            className="text-xs text-blue-600 hover:text-blue-700 font-medium"
           >
             ↩ Back to start
           </button>

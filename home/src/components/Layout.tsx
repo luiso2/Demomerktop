@@ -3,6 +3,7 @@ import { useId } from 'react'
 import { Intro, IntroFooter } from '@/components/Intro'
 import { StarField } from '@/components/StarField'
 import { ThemeToggle } from '@/components/ThemeToggle'
+import { FloatingBotButton } from '@/components/FloatingBotButton'
 
 function Timeline() {
   let id = useId()
@@ -17,7 +18,7 @@ function Timeline() {
           <pattern id={id} width="6" height="8" patternUnits="userSpaceOnUse">
             <path
               d="M0 0H6M0 8H6"
-              className="stroke-sky-900/10 xl:stroke-white/10 dark:stroke-white/10"
+              className="stroke-emerald-900/10 xl:stroke-white/10 dark:stroke-white/10"
               fill="none"
             />
           </pattern>
@@ -39,13 +40,13 @@ function Glow() {
       >
         <defs>
           <radialGradient id={`${id}-desktop`} cx="100%">
-            <stop offset="0%" stopColor="rgba(56, 189, 248, 0.3)" />
-            <stop offset="53.95%" stopColor="rgba(0, 71, 255, 0.09)" />
+            <stop offset="0%" stopColor="rgba(52, 211, 153, 0.3)" />
+            <stop offset="53.95%" stopColor="rgba(16, 185, 129, 0.09)" />
             <stop offset="100%" stopColor="rgba(10, 14, 23, 0)" />
           </radialGradient>
           <radialGradient id={`${id}-mobile`} cy="100%">
-            <stop offset="0%" stopColor="rgba(56, 189, 248, 0.3)" />
-            <stop offset="53.95%" stopColor="rgba(0, 71, 255, 0.09)" />
+            <stop offset="0%" stopColor="rgba(52, 211, 153, 0.3)" />
+            <stop offset="53.95%" stopColor="rgba(16, 185, 129, 0.09)" />
             <stop offset="100%" stopColor="rgba(10, 14, 23, 0)" />
           </radialGradient>
         </defs>
@@ -105,6 +106,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
           {children}
         </main>
       </div>
+      <FloatingBotButton />
     </>
   )
 }

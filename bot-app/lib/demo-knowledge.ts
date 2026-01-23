@@ -24,17 +24,17 @@ export type DemoKnowledgeItem = {
 export const demoKnowledge: Record<string, DemoKnowledgeItem> = {
   'real-estate': {
     name: 'Real Estate',
-    description: 'Plataforma moderna para gestión de propiedades y alquileres',
+    description: 'Modern platform for property and rental management',
     features: [
-      'Mapa interactivo con ubicaciones de propiedades',
-      'Filtros por precio, habitaciones, ubicación',
-      'Galería de fotos de cada propiedad',
-      'Sistema de reservas y citas',
-      'Dashboard de propietario'
+      'Interactive map with property locations',
+      'Filters by price, bedrooms, location',
+      'Photo gallery for each property',
+      'Booking and appointment system',
+      'Owner dashboard'
     ],
     useCases: [
-      'Agencias inmobiliarias',
-      'Propietarios con múltiples propiedades',
+      'Real estate agencies',
+      'Multi-property owners',
       'Airbnb managers',
       'Property management companies'
     ],
@@ -43,48 +43,48 @@ export const demoKnowledge: Record<string, DemoKnowledgeItem> = {
         {
           action: 'view',
           target: 'Dashboard',
-          description: 'Bienvenido a la plataforma de Real Estate. Aquí ves el panel principal con todas las propiedades.',
+          description: 'Welcome to the Real Estate platform. Here you see the main panel with all properties.',
           overlay: {
             x: 50, y: 30, width: 80, height: 50,
             type: 'view',
-            label: 'Panel Principal',
-            description: 'Este es el dashboard donde puedes ver todas las propiedades disponibles y sus estadísticas.',
+            label: 'Main Panel',
+            description: 'This is the dashboard where you can see all available properties and their statistics.',
             arrowDirection: 'top'
           }
         },
         {
           action: 'click',
-          target: 'Mapa',
-          description: 'Haz click en el mapa interactivo para explorar las ubicaciones de las propiedades.',
+          target: 'Map',
+          description: 'Click on the interactive map to explore property locations.',
           overlay: {
             x: 65, y: 45, width: 50, height: 40,
             type: 'click',
-            label: 'Mapa Interactivo',
-            description: 'El mapa muestra todas las propiedades con marcadores. Puedes hacer zoom y click en cada una.',
+            label: 'Interactive Map',
+            description: 'The map shows all properties with markers. You can zoom and click on each one.',
             arrowDirection: 'top'
           }
         },
         {
           action: 'click',
-          target: 'Filtros',
-          description: 'Usa los filtros para buscar propiedades por precio, habitaciones y ubicación.',
+          target: 'Filters',
+          description: 'Use filters to search properties by price, bedrooms, and location.',
           overlay: {
             x: 20, y: 25, width: 25, height: 15,
             type: 'click',
-            label: 'Filtros de Búsqueda',
-            description: 'Filtra por precio mínimo/máximo, número de habitaciones, y zona.',
+            label: 'Search Filters',
+            description: 'Filter by min/max price, number of bedrooms, and area.',
             arrowDirection: 'right'
           }
         },
         {
           action: 'click',
-          target: 'Propiedad',
-          description: 'Selecciona una propiedad para ver sus detalles completos y galería de fotos.',
+          target: 'Property',
+          description: 'Select a property to view full details and photo gallery.',
           overlay: {
             x: 30, y: 55, width: 25, height: 25,
             type: 'click',
-            label: 'Card de Propiedad',
-            description: 'Cada tarjeta muestra foto, precio y características principales. Click para ver más.',
+            label: 'Property Card',
+            description: 'Each card shows photo, price, and main features. Click to see more.',
             arrowDirection: 'top'
           }
         }
@@ -93,67 +93,67 @@ export const demoKnowledge: Record<string, DemoKnowledgeItem> = {
   },
   'b2b-lead-hunter': {
     name: 'B2B Lead Hunter',
-    description: 'Dashboard para gestión y prospección de leads B2B',
+    description: 'Dashboard for B2B lead management and prospecting',
     features: [
-      'Vista de pipeline de ventas',
-      'Estadísticas de conversión',
-      'Tabla de leads con filtros',
-      'Seguimiento de actividades',
-      'Integración con email'
+      'Sales pipeline view',
+      'Conversion statistics',
+      'Lead table with filters',
+      'Activity tracking',
+      'Email integration'
     ],
     useCases: [
-      'Equipos de ventas B2B',
-      'Agencias de marketing',
-      'Consultoras',
-      'Empresas SaaS'
+      'B2B sales teams',
+      'Marketing agencies',
+      'Consultancies',
+      'SaaS companies'
     ],
     demoGuide: {
       steps: [
         {
           action: 'view',
           target: 'Dashboard',
-          description: 'El dashboard muestra tus KPIs principales de ventas B2B.',
+          description: 'The dashboard shows your main B2B sales KPIs.',
           overlay: {
             x: 50, y: 18, width: 85, height: 18,
             type: 'view',
-            label: 'KPIs Principales',
-            description: 'Tarjetas con métricas clave: leads totales, conversiones, valor del pipeline.',
+            label: 'Main KPIs',
+            description: 'Cards with key metrics: total leads, conversions, pipeline value.',
             arrowDirection: 'bottom'
           }
         },
         {
           action: 'click',
-          target: 'Tabla de Leads',
-          description: 'La tabla muestra todos tus leads con información detallada.',
+          target: 'Lead Table',
+          description: 'The table shows all your leads with detailed information.',
           overlay: {
             x: 50, y: 55, width: 85, height: 45,
             type: 'click',
-            label: 'Tabla de Leads',
-            description: 'Aquí ves todos los leads con empresa, contacto, estado y acciones.',
+            label: 'Lead Table',
+            description: 'Here you see all leads with company, contact, status, and actions.',
             arrowDirection: 'top'
           }
         },
         {
           action: 'click',
-          target: 'Filtros',
-          description: 'Filtra leads por industria, tamaño de empresa o etapa del deal.',
+          target: 'Filters',
+          description: 'Filter leads by industry, company size, or deal stage.',
           overlay: {
             x: 85, y: 35, width: 12, height: 6,
             type: 'click',
-            label: 'Botón Filtros',
-            description: 'Abre el panel de filtros para segmentar tus leads.',
+            label: 'Filters Button',
+            description: 'Opens the filter panel to segment your leads.',
             arrowDirection: 'left'
           }
         },
         {
           action: 'click',
-          target: 'Agregar Lead',
-          description: 'Agrega nuevos leads manualmente o importa desde CSV.',
+          target: 'Add Lead',
+          description: 'Add new leads manually or import from CSV.',
           overlay: {
             x: 90, y: 12, width: 15, height: 6,
             type: 'click',
-            label: 'Nuevo Lead',
-            description: 'Haz click para agregar un nuevo lead al sistema.',
+            label: 'New Lead',
+            description: 'Click to add a new lead to the system.',
             arrowDirection: 'bottom'
           }
         }
@@ -162,67 +162,67 @@ export const demoKnowledge: Record<string, DemoKnowledgeItem> = {
   },
   'ai-whatsapp-assistant': {
     name: 'AI WhatsApp Assistant',
-    description: 'Interfaz de chat con IA para automatización de WhatsApp',
+    description: 'AI-powered chat interface for WhatsApp automation',
     features: [
-      'Chat en tiempo real',
-      'Historial de conversaciones',
-      'Respuestas automáticas con IA',
-      'Transferencia a agente humano',
-      'Análisis de sentimiento'
+      'Real-time chat',
+      'Conversation history',
+      'AI-powered auto-responses',
+      'Human agent handoff',
+      'Sentiment analysis'
     ],
     useCases: [
-      'Atención al cliente 24/7',
+      '24/7 customer support',
       'E-commerce',
-      'Servicios profesionales',
-      'Restaurantes y delivery'
+      'Professional services',
+      'Restaurants and delivery'
     ],
     demoGuide: {
       steps: [
         {
           action: 'view',
-          target: 'Lista de Chats',
-          description: 'A la izquierda ves todas las conversaciones activas con clientes.',
+          target: 'Chat List',
+          description: 'On the left you see all active conversations with customers.',
           overlay: {
             x: 18, y: 50, width: 28, height: 80,
             type: 'view',
-            label: 'Conversaciones',
-            description: 'Lista de todos los chats ordenados por actividad reciente.',
+            label: 'Conversations',
+            description: 'List of all chats sorted by recent activity.',
             arrowDirection: 'right'
           }
         },
         {
           action: 'click',
-          target: 'Chat Activo',
-          description: 'Selecciona una conversación para ver el historial completo.',
+          target: 'Active Chat',
+          description: 'Select a conversation to view the complete history.',
           overlay: {
             x: 18, y: 30, width: 26, height: 12,
             type: 'click',
-            label: 'Seleccionar Chat',
-            description: 'Click en cualquier conversación para abrirla.',
+            label: 'Select Chat',
+            description: 'Click on any conversation to open it.',
             arrowDirection: 'right'
           }
         },
         {
           action: 'view',
-          target: 'Mensajes',
-          description: 'El panel central muestra el historial de mensajes con el cliente.',
+          target: 'Messages',
+          description: 'The central panel shows the message history with the customer.',
           overlay: {
             x: 55, y: 45, width: 45, height: 70,
             type: 'view',
-            label: 'Historial de Chat',
-            description: 'Aquí ves todos los mensajes intercambiados. La IA responde automáticamente.',
+            label: 'Chat History',
+            description: 'Here you see all exchanged messages. The AI responds automatically.',
             arrowDirection: 'left'
           }
         },
         {
           action: 'click',
-          target: 'Responder',
-          description: 'Escribe un mensaje o deja que la IA responda automáticamente.',
+          target: 'Reply',
+          description: 'Type a message or let the AI respond automatically.',
           overlay: {
             x: 55, y: 88, width: 45, height: 10,
             type: 'type',
-            label: 'Campo de Mensaje',
-            description: 'Escribe aquí para responder manualmente, o la IA lo hará por ti.',
+            label: 'Message Field',
+            description: 'Type here to respond manually, or the AI will do it for you.',
             arrowDirection: 'top'
           }
         }
@@ -231,18 +231,18 @@ export const demoKnowledge: Record<string, DemoKnowledgeItem> = {
   },
   'email-campaigns': {
     name: 'Email Campaigns',
-    description: 'Plataforma de email marketing con templates y automatización',
+    description: 'Email marketing platform with templates and automation',
     features: [
-      'Editor de emails drag & drop',
-      'Templates pre-diseñados',
-      'Automatización de secuencias',
-      'Métricas de apertura y clicks',
-      'Segmentación de audiencia'
+      'Drag & drop email editor',
+      'Pre-designed templates',
+      'Sequence automation',
+      'Open and click metrics',
+      'Audience segmentation'
     ],
     useCases: [
       'Marketing teams',
       'E-commerce newsletters',
-      'Agencias digitales',
+      'Digital agencies',
       'SaaS onboarding'
     ],
     demoGuide: {
@@ -250,48 +250,48 @@ export const demoKnowledge: Record<string, DemoKnowledgeItem> = {
         {
           action: 'view',
           target: 'Inbox',
-          description: 'Vista de bandeja de entrada estilo Gmail para gestionar emails.',
+          description: 'Gmail-style inbox view for managing emails.',
           overlay: {
             x: 55, y: 50, width: 70, height: 80,
             type: 'view',
-            label: 'Bandeja de Entrada',
-            description: 'Interfaz familiar tipo Gmail para gestionar todos tus emails.',
+            label: 'Inbox',
+            description: 'Familiar Gmail-style interface for managing all your emails.',
             arrowDirection: 'left'
           }
         },
         {
           action: 'click',
-          target: 'Carpetas',
-          description: 'Navega entre carpetas: Inbox, Enviados, Borradores, Spam.',
+          target: 'Folders',
+          description: 'Navigate between folders: Inbox, Sent, Drafts, Spam.',
           overlay: {
             x: 15, y: 40, width: 20, height: 35,
             type: 'click',
-            label: 'Carpetas',
-            description: 'Organiza tus emails por carpetas. Click para cambiar de vista.',
+            label: 'Folders',
+            description: 'Organize your emails by folders. Click to switch views.',
             arrowDirection: 'right'
           }
         },
         {
           action: 'click',
           target: 'Email',
-          description: 'Haz click en un email para ver su contenido completo.',
+          description: 'Click on an email to view its full content.',
           overlay: {
             x: 55, y: 35, width: 65, height: 10,
             type: 'click',
-            label: 'Email Individual',
-            description: 'Cada fila es un email. Click para abrirlo y ver detalles.',
+            label: 'Individual Email',
+            description: 'Each row is an email. Click to open and view details.',
             arrowDirection: 'top'
           }
         },
         {
           action: 'click',
-          target: 'Crear Campaña',
-          description: 'Crea una nueva campaña de email marketing.',
+          target: 'Create Campaign',
+          description: 'Create a new email marketing campaign.',
           overlay: {
             x: 15, y: 15, width: 18, height: 7,
             type: 'click',
-            label: 'Nueva Campaña',
-            description: 'Inicia el proceso de crear una nueva campaña de email.',
+            label: 'New Campaign',
+            description: 'Start the process of creating a new email campaign.',
             arrowDirection: 'bottom'
           }
         }
@@ -300,67 +300,67 @@ export const demoKnowledge: Record<string, DemoKnowledgeItem> = {
   },
   'business-analytics': {
     name: 'Business Analytics',
-    description: 'Dashboard de inteligencia de negocios con visualizaciones',
+    description: 'Business intelligence dashboard with visualizations',
     features: [
-      'Gráficos interactivos',
-      'KPIs en tiempo real',
-      'Reportes personalizados',
-      'Exportación a PDF/Excel',
-      'Alertas automáticas'
+      'Interactive charts',
+      'Real-time KPIs',
+      'Custom reports',
+      'Export to PDF/Excel',
+      'Automatic alerts'
     ],
     useCases: [
-      'Directores financieros',
-      'Gerentes de operaciones',
+      'CFOs',
+      'Operations managers',
       'Data analysts',
-      'Startups en crecimiento'
+      'Growing startups'
     ],
     demoGuide: {
       steps: [
         {
           action: 'view',
           target: 'KPIs',
-          description: 'Las tarjetas superiores muestran tus métricas clave en tiempo real.',
+          description: 'The top cards show your key metrics in real-time.',
           overlay: {
             x: 50, y: 18, width: 85, height: 18,
             type: 'view',
-            label: 'Métricas Clave',
-            description: 'Ingresos, usuarios activos, conversión y más métricas importantes.',
+            label: 'Key Metrics',
+            description: 'Revenue, active users, conversion, and more important metrics.',
             arrowDirection: 'bottom'
           }
         },
         {
           action: 'view',
-          target: 'Gráficos',
-          description: 'Los gráficos interactivos muestran tendencias y comparativas.',
+          target: 'Charts',
+          description: 'Interactive charts show trends and comparisons.',
           overlay: {
             x: 40, y: 50, width: 50, height: 35,
             type: 'view',
-            label: 'Gráficos Interactivos',
-            description: 'Pasa el mouse sobre los gráficos para ver valores detallados.',
+            label: 'Interactive Charts',
+            description: 'Hover over charts to see detailed values.',
             arrowDirection: 'right'
           }
         },
         {
           action: 'click',
-          target: 'Tabla',
-          description: 'La tabla muestra datos detallados con opciones de filtrado.',
+          target: 'Table',
+          description: 'The table shows detailed data with filtering options.',
           overlay: {
             x: 50, y: 75, width: 85, height: 25,
             type: 'click',
-            label: 'Tabla de Datos',
-            description: 'Datos tabulares con paginación y opciones de ordenamiento.',
+            label: 'Data Table',
+            description: 'Tabular data with pagination and sorting options.',
             arrowDirection: 'top'
           }
         },
         {
           action: 'click',
-          target: 'Exportar',
-          description: 'Exporta los datos a PDF o Excel para compartir.',
+          target: 'Export',
+          description: 'Export data to PDF or Excel for sharing.',
           overlay: {
             x: 90, y: 12, width: 12, height: 6,
             type: 'click',
-            label: 'Exportar',
-            description: 'Descarga reportes en formato PDF o Excel.',
+            label: 'Export',
+            description: 'Download reports in PDF or Excel format.',
             arrowDirection: 'bottom'
           }
         }
@@ -369,67 +369,67 @@ export const demoKnowledge: Record<string, DemoKnowledgeItem> = {
   },
   'crm-sales': {
     name: 'CRM Sales',
-    description: 'CRM completo para equipos de ventas',
+    description: 'Complete CRM for sales teams',
     features: [
-      'Pipeline visual de deals',
-      'Historial de clientes',
-      'Seguimiento de actividades',
-      'Forecasting de ventas',
-      'Integración con calendario'
+      'Visual deal pipeline',
+      'Customer history',
+      'Activity tracking',
+      'Sales forecasting',
+      'Calendar integration'
     ],
     useCases: [
-      'Equipos de ventas',
+      'Sales teams',
       'Account managers',
-      'Startups B2B',
-      'Agencias'
+      'B2B startups',
+      'Agencies'
     ],
     demoGuide: {
       steps: [
         {
           action: 'view',
           target: 'Revenue',
-          description: 'El gráfico principal muestra la evolución de ingresos.',
+          description: 'The main chart shows revenue evolution.',
           overlay: {
             x: 45, y: 35, width: 55, height: 30,
             type: 'view',
-            label: 'Gráfico de Ingresos',
-            description: 'Visualiza las tendencias de revenue por período.',
+            label: 'Revenue Chart',
+            description: 'Visualize revenue trends by period.',
             arrowDirection: 'right'
           }
         },
         {
           action: 'view',
           target: 'Lead Sources',
-          description: 'Analiza de dónde vienen tus leads.',
+          description: 'Analyze where your leads come from.',
           overlay: {
             x: 85, y: 35, width: 25, height: 25,
             type: 'view',
-            label: 'Fuentes de Leads',
-            description: 'Gráfico de pie con la distribución por canal.',
+            label: 'Lead Sources',
+            description: 'Pie chart with distribution by channel.',
             arrowDirection: 'left'
           }
         },
         {
           action: 'click',
           target: 'Deals Table',
-          description: 'La tabla de deals muestra todas las oportunidades activas.',
+          description: 'The deals table shows all active opportunities.',
           overlay: {
             x: 50, y: 70, width: 85, height: 30,
             type: 'click',
-            label: 'Tabla de Deals',
-            description: 'Todos tus deals con valor, etapa y probabilidad de cierre.',
+            label: 'Deals Table',
+            description: 'All your deals with value, stage, and close probability.',
             arrowDirection: 'top'
           }
         },
         {
           action: 'click',
-          target: 'Nuevo Deal',
-          description: 'Agrega un nuevo deal al pipeline.',
+          target: 'New Deal',
+          description: 'Add a new deal to the pipeline.',
           overlay: {
             x: 90, y: 55, width: 12, height: 6,
             type: 'click',
-            label: 'Crear Deal',
-            description: 'Abre el formulario para agregar una nueva oportunidad.',
+            label: 'Create Deal',
+            description: 'Opens the form to add a new opportunity.',
             arrowDirection: 'left'
           }
         }
@@ -438,67 +438,67 @@ export const demoKnowledge: Record<string, DemoKnowledgeItem> = {
   },
   'hr-management': {
     name: 'HR Management',
-    description: 'Sistema de gestión de recursos humanos',
+    description: 'Human resources management system',
     features: [
-      'Directorio de empleados',
-      'Gestión de vacaciones',
-      'Evaluaciones de desempeño',
-      'Onboarding automatizado',
-      'Reportes de RRHH'
+      'Employee directory',
+      'Leave management',
+      'Performance reviews',
+      'Automated onboarding',
+      'HR reports'
     ],
     useCases: [
-      'Departamentos de RRHH',
-      'Startups en crecimiento',
-      'Empresas medianas',
-      'Consultoras de RRHH'
+      'HR departments',
+      'Growing startups',
+      'Medium-sized companies',
+      'HR consultancies'
     ],
     demoGuide: {
       steps: [
         {
           action: 'view',
-          target: 'Estadísticas',
-          description: 'Las métricas principales de tu equipo de trabajo.',
+          target: 'Statistics',
+          description: 'Main metrics for your workforce.',
           overlay: {
             x: 50, y: 18, width: 85, height: 18,
             type: 'view',
-            label: 'Métricas de RRHH',
-            description: 'Total empleados, nuevas contrataciones, rotación y más.',
+            label: 'HR Metrics',
+            description: 'Total employees, new hires, turnover, and more.',
             arrowDirection: 'bottom'
           }
         },
         {
           action: 'view',
-          target: 'Gráfico',
-          description: 'Visualiza el flujo financiero del departamento.',
+          target: 'Chart',
+          description: 'Visualize the department\'s financial flow.',
           overlay: {
             x: 40, y: 45, width: 50, height: 30,
             type: 'view',
-            label: 'Flujo Financiero',
-            description: 'Gastos en nómina, beneficios y otros costos de personal.',
+            label: 'Financial Flow',
+            description: 'Payroll expenses, benefits, and other personnel costs.',
             arrowDirection: 'right'
           }
         },
         {
           action: 'click',
-          target: 'Empleados',
-          description: 'Lista completa de empleados con filtros.',
+          target: 'Employees',
+          description: 'Complete list of employees with filters.',
           overlay: {
             x: 50, y: 75, width: 85, height: 28,
             type: 'click',
-            label: 'Lista de Empleados',
-            description: 'Directorio completo con foto, cargo, departamento y contacto.',
+            label: 'Employee List',
+            description: 'Complete directory with photo, position, department, and contact.',
             arrowDirection: 'top'
           }
         },
         {
           action: 'click',
-          target: 'Agregar',
-          description: 'Agrega un nuevo empleado al sistema.',
+          target: 'Add',
+          description: 'Add a new employee to the system.',
           overlay: {
             x: 90, y: 50, width: 12, height: 6,
             type: 'click',
-            label: 'Nuevo Empleado',
-            description: 'Inicia el proceso de onboarding para un nuevo miembro.',
+            label: 'New Employee',
+            description: 'Start the onboarding process for a new team member.',
             arrowDirection: 'left'
           }
         }
@@ -507,16 +507,16 @@ export const demoKnowledge: Record<string, DemoKnowledgeItem> = {
   },
   'ecommerce-stats': {
     name: 'E-commerce Stats',
-    description: 'Dashboard de métricas para tiendas online',
+    description: 'Metrics dashboard for online stores',
     features: [
-      'Ventas en tiempo real',
-      'Análisis de productos',
-      'Comportamiento del cliente',
-      'Inventario',
-      'Métricas de conversión'
+      'Real-time sales',
+      'Product analysis',
+      'Customer behavior',
+      'Inventory',
+      'Conversion metrics'
     ],
     useCases: [
-      'Tiendas Shopify',
+      'Shopify stores',
       'E-commerce managers',
       'Dropshippers',
       'Marketplaces'
@@ -526,48 +526,48 @@ export const demoKnowledge: Record<string, DemoKnowledgeItem> = {
         {
           action: 'view',
           target: 'Workgroups',
-          description: 'Los grupos de trabajo organizan tu equipo de ventas.',
+          description: 'Work groups organize your sales team.',
           overlay: {
             x: 25, y: 35, width: 35, height: 30,
             type: 'view',
-            label: 'Grupos de Trabajo',
-            description: 'Equipos organizados por región o categoría de producto.',
+            label: 'Work Groups',
+            description: 'Teams organized by region or product category.',
             arrowDirection: 'right'
           }
         },
         {
           action: 'view',
           target: 'Leads Chart',
-          description: 'Gráfico multi-línea con tendencias de leads.',
+          description: 'Multi-line chart with lead trends.',
           overlay: {
             x: 65, y: 35, width: 45, height: 30,
             type: 'view',
-            label: 'Tendencias de Leads',
-            description: 'Compara el rendimiento por período y fuente.',
+            label: 'Lead Trends',
+            description: 'Compare performance by period and source.',
             arrowDirection: 'left'
           }
         },
         {
           action: 'click',
           target: 'Top Performers',
-          description: 'Mira quiénes son los mejores vendedores.',
+          description: 'See who are the best salespeople.',
           overlay: {
             x: 50, y: 75, width: 85, height: 25,
             type: 'click',
-            label: 'Top Vendedores',
-            description: 'Ranking de empleados por rendimiento de ventas.',
+            label: 'Top Sellers',
+            description: 'Employee ranking by sales performance.',
             arrowDirection: 'top'
           }
         },
         {
           action: 'click',
-          target: 'Ver Detalles',
-          description: 'Profundiza en las métricas de cada vendedor.',
+          target: 'View Details',
+          description: 'Dive deeper into each salesperson\'s metrics.',
           overlay: {
             x: 85, y: 75, width: 10, height: 6,
             type: 'click',
-            label: 'Ver Más',
-            description: 'Accede al perfil detallado de rendimiento.',
+            label: 'View More',
+            description: 'Access detailed performance profile.',
             arrowDirection: 'left'
           }
         }
@@ -576,67 +576,67 @@ export const demoKnowledge: Record<string, DemoKnowledgeItem> = {
   },
   'job-candidates': {
     name: 'Job Candidates',
-    description: 'ATS - Sistema de seguimiento de candidatos',
+    description: 'ATS - Applicant Tracking System',
     features: [
-      'Pipeline de reclutamiento',
-      'Perfil de candidatos',
-      'Programación de entrevistas',
-      'Evaluaciones',
-      'Colaboración del equipo'
+      'Recruitment pipeline',
+      'Candidate profiles',
+      'Interview scheduling',
+      'Evaluations',
+      'Team collaboration'
     ],
     useCases: [
-      'Reclutadores',
+      'Recruiters',
       'Hiring managers',
-      'Agencias de empleo',
-      'RRHH corporativo'
+      'Staffing agencies',
+      'Corporate HR'
     ],
     demoGuide: {
       steps: [
         {
           action: 'view',
-          target: 'Estadísticas',
-          description: 'Métricas de tu proceso de reclutamiento.',
+          target: 'Statistics',
+          description: 'Metrics for your recruitment process.',
           overlay: {
             x: 50, y: 18, width: 85, height: 18,
             type: 'view',
-            label: 'KPIs de Reclutamiento',
-            description: 'Candidatos totales, en proceso, contratados y rechazados.',
+            label: 'Recruitment KPIs',
+            description: 'Total candidates, in process, hired, and rejected.',
             arrowDirection: 'bottom'
           }
         },
         {
           action: 'view',
-          target: 'Gráficos',
-          description: 'Visualiza contrataciones vs salidas por período.',
+          target: 'Charts',
+          description: 'Visualize hires vs departures by period.',
           overlay: {
             x: 50, y: 45, width: 85, height: 30,
             type: 'view',
             label: 'Hire/Exit Chart',
-            description: 'Tendencias de contratación y rotación mensual.',
+            description: 'Monthly hiring and turnover trends.',
             arrowDirection: 'top'
           }
         },
         {
           action: 'click',
-          target: 'Candidatos',
-          description: 'Lista de todos los candidatos en el pipeline.',
+          target: 'Candidates',
+          description: 'List of all candidates in the pipeline.',
           overlay: {
             x: 50, y: 75, width: 85, height: 25,
             type: 'click',
-            label: 'Tabla de Candidatos',
-            description: 'Nombre, puesto, etapa del proceso y próximos pasos.',
+            label: 'Candidates Table',
+            description: 'Name, position, process stage, and next steps.',
             arrowDirection: 'top'
           }
         },
         {
           action: 'click',
-          target: 'Nuevo Candidato',
-          description: 'Agrega un nuevo candidato al sistema.',
+          target: 'New Candidate',
+          description: 'Add a new candidate to the system.',
           overlay: {
             x: 90, y: 12, width: 12, height: 6,
             type: 'click',
-            label: 'Agregar Candidato',
-            description: 'Registra un nuevo candidato con su CV y datos.',
+            label: 'Add Candidate',
+            description: 'Register a new candidate with their CV and data.',
             arrowDirection: 'bottom'
           }
         }
@@ -645,67 +645,67 @@ export const demoKnowledge: Record<string, DemoKnowledgeItem> = {
   },
   'finance-tracker': {
     name: 'Finance Tracker',
-    description: 'Sistema de control financiero y nóminas',
+    description: 'Financial control and payroll system',
     features: [
-      'Control de gastos',
-      'Gestión de nóminas',
-      'Reportes financieros',
-      'Presupuestos',
-      'Facturación'
+      'Expense tracking',
+      'Payroll management',
+      'Financial reports',
+      'Budgets',
+      'Invoicing'
     ],
     useCases: [
-      'Contadores',
+      'Accountants',
       'CFOs',
-      'Pequeñas empresas',
+      'Small businesses',
       'Freelancers'
     ],
     demoGuide: {
       steps: [
         {
           action: 'view',
-          target: 'Resumen',
-          description: 'Vista general del estado financiero.',
+          target: 'Summary',
+          description: 'Overview of financial status.',
           overlay: {
             x: 50, y: 18, width: 85, height: 18,
             type: 'view',
-            label: 'Resumen Financiero',
-            description: 'Balance, ingresos, gastos y flujo de caja.',
+            label: 'Financial Summary',
+            description: 'Balance, income, expenses, and cash flow.',
             arrowDirection: 'bottom'
           }
         },
         {
           action: 'view',
-          target: 'Gastos',
-          description: 'Gráfico de distribución de gastos por categoría.',
+          target: 'Expenses',
+          description: 'Chart of expense distribution by category.',
           overlay: {
             x: 40, y: 45, width: 45, height: 30,
             type: 'view',
-            label: 'Gastos por Categoría',
-            description: 'Visualiza en qué se gasta más: nómina, operaciones, etc.',
+            label: 'Expenses by Category',
+            description: 'Visualize where you spend the most: payroll, operations, etc.',
             arrowDirection: 'right'
           }
         },
         {
           action: 'click',
-          target: 'Nóminas',
-          description: 'Gestiona los pagos a empleados.',
+          target: 'Payroll',
+          description: 'Manage employee payments.',
           overlay: {
             x: 50, y: 75, width: 85, height: 25,
             type: 'click',
-            label: 'Tabla de Nóminas',
-            description: 'Empleados, salarios, deducciones y fechas de pago.',
+            label: 'Payroll Table',
+            description: 'Employees, salaries, deductions, and payment dates.',
             arrowDirection: 'top'
           }
         },
         {
           action: 'click',
-          target: 'Exportar',
-          description: 'Genera reportes financieros.',
+          target: 'Export',
+          description: 'Generate financial reports.',
           overlay: {
             x: 90, y: 12, width: 12, height: 6,
             type: 'click',
-            label: 'Exportar Reporte',
-            description: 'Descarga estados financieros en PDF o Excel.',
+            label: 'Export Report',
+            description: 'Download financial statements in PDF or Excel.',
             arrowDirection: 'bottom'
           }
         }
@@ -714,67 +714,67 @@ export const demoKnowledge: Record<string, DemoKnowledgeItem> = {
   },
   'project-kanban': {
     name: 'Project Kanban',
-    description: 'Gestión de proyectos estilo Kanban',
+    description: 'Kanban-style project management',
     features: [
-      'Tablero Kanban',
-      'Tareas y subtareas',
-      'Asignación de equipo',
+      'Kanban board',
+      'Tasks and subtasks',
+      'Team assignment',
       'Deadlines',
-      'Reportes de progreso'
+      'Progress reports'
     ],
     useCases: [
-      'Equipos de desarrollo',
+      'Development teams',
       'Project managers',
       'Startups',
-      'Agencias creativas'
+      'Creative agencies'
     ],
     demoGuide: {
       steps: [
         {
           action: 'view',
-          target: 'Estadísticas',
-          description: 'Las métricas muestran el progreso del proyecto.',
+          target: 'Statistics',
+          description: 'Metrics show project progress.',
           overlay: {
             x: 50, y: 15, width: 85, height: 15,
             type: 'view',
-            label: 'Métricas del Proyecto',
-            description: 'Tareas completadas, en progreso, pendientes y atrasadas.',
+            label: 'Project Metrics',
+            description: 'Tasks completed, in progress, pending, and overdue.',
             arrowDirection: 'bottom'
           }
         },
         {
           action: 'view',
           target: 'Kanban',
-          description: 'El tablero Kanban organiza las tareas por estado.',
+          description: 'The Kanban board organizes tasks by status.',
           overlay: {
             x: 50, y: 55, width: 85, height: 55,
             type: 'view',
-            label: 'Tablero Kanban',
-            description: 'Columnas: To Do, In Progress, Review, Done.',
+            label: 'Kanban Board',
+            description: 'Columns: To Do, In Progress, Review, Done.',
             arrowDirection: 'top'
           }
         },
         {
           action: 'drag',
-          target: 'Tarea',
-          description: 'Arrastra las tareas entre columnas para cambiar su estado.',
+          target: 'Task',
+          description: 'Drag tasks between columns to change their status.',
           overlay: {
             x: 25, y: 50, width: 18, height: 15,
             type: 'drag',
-            label: 'Mover Tarea',
-            description: 'Arrastra y suelta para cambiar el estado de la tarea.',
+            label: 'Move Task',
+            description: 'Drag and drop to change the task status.',
             arrowDirection: 'right'
           }
         },
         {
           action: 'click',
-          target: 'Nueva Tarea',
-          description: 'Crea una nueva tarea en el proyecto.',
+          target: 'New Task',
+          description: 'Create a new task in the project.',
           overlay: {
             x: 90, y: 10, width: 12, height: 6,
             type: 'click',
-            label: 'Crear Tarea',
-            description: 'Abre el formulario para agregar una nueva tarea.',
+            label: 'Create Task',
+            description: 'Opens the form to add a new task.',
             arrowDirection: 'bottom'
           }
         }
@@ -783,67 +783,67 @@ export const demoKnowledge: Record<string, DemoKnowledgeItem> = {
   },
   'appointments': {
     name: 'Appointments',
-    description: 'Sistema de agendamiento de citas',
+    description: 'Appointment scheduling system',
     features: [
-      'Calendario visual',
-      'Booking online',
-      'Recordatorios automáticos',
-      'Múltiples servicios',
-      'Integración con Google Calendar'
+      'Visual calendar',
+      'Online booking',
+      'Automatic reminders',
+      'Multiple services',
+      'Google Calendar integration'
     ],
     useCases: [
-      'Consultorios médicos',
-      'Abogados',
-      'Consultores',
-      'Salones de belleza'
+      'Medical offices',
+      'Lawyers',
+      'Consultants',
+      'Beauty salons'
     ],
     demoGuide: {
       steps: [
         {
           action: 'view',
-          target: 'Calendario',
-          description: 'El calendario semanal muestra todas tus citas.',
+          target: 'Calendar',
+          description: 'The weekly calendar shows all your appointments.',
           overlay: {
             x: 60, y: 50, width: 70, height: 75,
             type: 'view',
-            label: 'Vista Semanal',
-            description: 'Cada columna es un día, cada bloque una cita agendada.',
+            label: 'Weekly View',
+            description: 'Each column is a day, each block a scheduled appointment.',
             arrowDirection: 'left'
           }
         },
         {
           action: 'click',
-          target: 'Cita',
-          description: 'Haz click en una cita para ver sus detalles.',
+          target: 'Appointment',
+          description: 'Click on an appointment to view its details.',
           overlay: {
             x: 45, y: 40, width: 12, height: 10,
             type: 'click',
-            label: 'Detalle de Cita',
-            description: 'Ve información del cliente, servicio y notas.',
+            label: 'Appointment Detail',
+            description: 'View customer info, service, and notes.',
             arrowDirection: 'right'
           }
         },
         {
           action: 'click',
-          target: 'Slot Vacío',
-          description: 'Click en un espacio vacío para agendar una nueva cita.',
+          target: 'Empty Slot',
+          description: 'Click on an empty space to schedule a new appointment.',
           overlay: {
             x: 70, y: 55, width: 12, height: 10,
             type: 'click',
-            label: 'Nuevo Slot',
-            description: 'Selecciona hora y fecha para una nueva cita.',
+            label: 'New Slot',
+            description: 'Select time and date for a new appointment.',
             arrowDirection: 'left'
           }
         },
         {
           action: 'click',
-          target: 'Navegación',
-          description: 'Navega entre semanas con las flechas.',
+          target: 'Navigation',
+          description: 'Navigate between weeks with the arrows.',
           overlay: {
             x: 80, y: 12, width: 15, height: 6,
             type: 'click',
-            label: 'Cambiar Semana',
-            description: 'Usa las flechas para ver semanas anteriores o futuras.',
+            label: 'Change Week',
+            description: 'Use arrows to view previous or future weeks.',
             arrowDirection: 'bottom'
           }
         }
@@ -852,18 +852,18 @@ export const demoKnowledge: Record<string, DemoKnowledgeItem> = {
   },
   'legal-documents': {
     name: 'Legal Documents',
-    description: 'Gestor de documentos legales',
+    description: 'Legal document manager',
     features: [
-      'Organización por carpetas',
-      'Versionamiento de documentos',
-      'Firma electrónica',
-      'Búsqueda avanzada',
-      'Control de acceso'
+      'Folder organization',
+      'Document versioning',
+      'Electronic signature',
+      'Advanced search',
+      'Access control'
     ],
     useCases: [
-      'Bufetes de abogados',
-      'Notarías',
-      'Departamentos legales',
+      'Law firms',
+      'Notaries',
+      'Legal departments',
       'Compliance'
     ],
     demoGuide: {
@@ -871,48 +871,48 @@ export const demoKnowledge: Record<string, DemoKnowledgeItem> = {
         {
           action: 'view',
           target: 'Storage',
-          description: 'El indicador muestra el espacio de almacenamiento usado.',
+          description: 'The indicator shows used storage space.',
           overlay: {
             x: 15, y: 25, width: 22, height: 20,
             type: 'view',
-            label: 'Almacenamiento',
-            description: 'Visualiza cuánto espacio has usado y cuánto queda.',
+            label: 'Storage',
+            description: 'Visualize how much space you\'ve used and what\'s left.',
             arrowDirection: 'right'
           }
         },
         {
           action: 'click',
-          target: 'Carpetas',
-          description: 'Navega por las carpetas para organizar documentos.',
+          target: 'Folders',
+          description: 'Navigate through folders to organize documents.',
           overlay: {
             x: 15, y: 55, width: 22, height: 35,
             type: 'click',
-            label: 'Carpetas',
-            description: 'Estructura de carpetas: Contratos, Casos, Templates, etc.',
+            label: 'Folders',
+            description: 'Folder structure: Contracts, Cases, Templates, etc.',
             arrowDirection: 'right'
           }
         },
         {
           action: 'view',
-          target: 'Archivos',
-          description: 'Vista de grid o lista de los archivos.',
+          target: 'Files',
+          description: 'Grid or list view of files.',
           overlay: {
             x: 60, y: 55, width: 65, height: 65,
             type: 'view',
-            label: 'Archivos',
-            description: 'Documentos con preview, fecha y opciones de acción.',
+            label: 'Files',
+            description: 'Documents with preview, date, and action options.',
             arrowDirection: 'left'
           }
         },
         {
           action: 'click',
-          target: 'Subir',
-          description: 'Sube nuevos documentos al sistema.',
+          target: 'Upload',
+          description: 'Upload new documents to the system.',
           overlay: {
             x: 90, y: 12, width: 12, height: 6,
             type: 'click',
-            label: 'Subir Archivo',
-            description: 'Arrastra o selecciona archivos para subir.',
+            label: 'Upload File',
+            description: 'Drag or select files to upload.',
             arrowDirection: 'bottom'
           }
         }
@@ -921,67 +921,67 @@ export const demoKnowledge: Record<string, DemoKnowledgeItem> = {
   },
   'delivery-logistics': {
     name: 'Delivery Logistics',
-    description: 'Sistema de logística y entregas',
+    description: 'Logistics and delivery system',
     features: [
-      'Tracking en tiempo real',
-      'Optimización de rutas',
-      'Gestión de flotas',
-      'Notificaciones al cliente',
-      'Reportes de entregas'
+      'Real-time tracking',
+      'Route optimization',
+      'Fleet management',
+      'Customer notifications',
+      'Delivery reports'
     ],
     useCases: [
-      'Empresas de delivery',
-      'E-commerce con envíos',
-      'Flotas de transporte',
+      'Delivery companies',
+      'E-commerce with shipping',
+      'Transport fleets',
       'Last-mile delivery'
     ],
     demoGuide: {
       steps: [
         {
           action: 'view',
-          target: 'Mapa',
-          description: 'El mapa muestra las entregas y conductores en tiempo real.',
+          target: 'Map',
+          description: 'The map shows deliveries and drivers in real-time.',
           overlay: {
             x: 60, y: 50, width: 70, height: 80,
             type: 'view',
-            label: 'Mapa en Vivo',
-            description: 'Ubicación de conductores, rutas y puntos de entrega.',
+            label: 'Live Map',
+            description: 'Driver locations, routes, and delivery points.',
             arrowDirection: 'left'
           }
         },
         {
           action: 'click',
-          target: 'Búsqueda',
-          description: 'Busca ubicaciones o direcciones de entrega.',
+          target: 'Search',
+          description: 'Search locations or delivery addresses.',
           overlay: {
             x: 20, y: 15, width: 28, height: 8,
             type: 'type',
-            label: 'Buscar Dirección',
-            description: 'Escribe una dirección para encontrarla en el mapa.',
+            label: 'Search Address',
+            description: 'Type an address to find it on the map.',
             arrowDirection: 'bottom'
           }
         },
         {
           action: 'click',
-          target: 'Favoritos',
-          description: 'Accede a tus ubicaciones guardadas.',
+          target: 'Favorites',
+          description: 'Access your saved locations.',
           overlay: {
             x: 20, y: 40, width: 28, height: 25,
             type: 'click',
-            label: 'Favoritos',
-            description: 'Direcciones frecuentes guardadas para acceso rápido.',
+            label: 'Favorites',
+            description: 'Frequently used addresses saved for quick access.',
             arrowDirection: 'right'
           }
         },
         {
           action: 'click',
-          target: 'Controles',
-          description: 'Usa los controles del mapa para zoom y capas.',
+          target: 'Controls',
+          description: 'Use map controls for zoom and layers.',
           overlay: {
             x: 88, y: 45, width: 10, height: 20,
             type: 'click',
-            label: 'Controles',
-            description: 'Zoom in/out, tipo de mapa, capas de información.',
+            label: 'Controls',
+            description: 'Zoom in/out, map type, information layers.',
             arrowDirection: 'left'
           }
         }
@@ -990,67 +990,67 @@ export const demoKnowledge: Record<string, DemoKnowledgeItem> = {
   },
   'resource-library': {
     name: 'Resource Library',
-    description: 'Base de conocimiento y recursos',
+    description: 'Knowledge base and resources',
     features: [
-      'Organización por categorías',
-      'Búsqueda inteligente',
-      'Favoritos y colecciones',
-      'Comentarios y notas',
-      'Compartir recursos'
+      'Category organization',
+      'Smart search',
+      'Favorites and collections',
+      'Comments and notes',
+      'Share resources'
     ],
     useCases: [
-      'Equipos de soporte',
-      'Onboarding de empleados',
-      'Documentación técnica',
-      'Bases de conocimiento'
+      'Support teams',
+      'Employee onboarding',
+      'Technical documentation',
+      'Knowledge bases'
     ],
     demoGuide: {
       steps: [
         {
           action: 'view',
-          target: 'Colecciones',
-          description: 'Las colecciones organizan tus recursos por tema.',
+          target: 'Collections',
+          description: 'Collections organize your resources by topic.',
           overlay: {
             x: 15, y: 45, width: 22, height: 50,
             type: 'view',
-            label: 'Colecciones',
-            description: 'Grupos de recursos: Tutoriales, Docs, Templates, etc.',
+            label: 'Collections',
+            description: 'Resource groups: Tutorials, Docs, Templates, etc.',
             arrowDirection: 'right'
           }
         },
         {
           action: 'click',
-          target: 'Búsqueda',
-          description: 'Busca recursos por título o contenido.',
+          target: 'Search',
+          description: 'Search resources by title or content.',
           overlay: {
             x: 50, y: 12, width: 50, height: 7,
             type: 'type',
-            label: 'Buscar',
-            description: 'Búsqueda inteligente en todos los recursos.',
+            label: 'Search',
+            description: 'Smart search across all resources.',
             arrowDirection: 'bottom'
           }
         },
         {
           action: 'view',
-          target: 'Recursos',
-          description: 'Vista de tarjetas con todos tus recursos.',
+          target: 'Resources',
+          description: 'Card view of all your resources.',
           overlay: {
             x: 60, y: 55, width: 65, height: 60,
             type: 'view',
-            label: 'Biblioteca',
-            description: 'Tarjetas con preview, tags y opciones de acción.',
+            label: 'Library',
+            description: 'Cards with preview, tags, and action options.',
             arrowDirection: 'left'
           }
         },
         {
           action: 'click',
-          target: 'Agregar',
-          description: 'Agrega un nuevo recurso a la biblioteca.',
+          target: 'Add',
+          description: 'Add a new resource to the library.',
           overlay: {
             x: 90, y: 12, width: 12, height: 6,
             type: 'click',
-            label: 'Nuevo Recurso',
-            description: 'Añade enlaces, documentos o notas.',
+            label: 'New Resource',
+            description: 'Add links, documents, or notes.',
             arrowDirection: 'bottom'
           }
         }
@@ -1059,18 +1059,18 @@ export const demoKnowledge: Record<string, DemoKnowledgeItem> = {
   },
   'product-roadmap': {
     name: 'Product Roadmap',
-    description: 'Planificación de producto y timeline',
+    description: 'Product planning and timeline',
     features: [
-      'Vista de timeline',
+      'Timeline view',
       'Milestones',
-      'Priorización de features',
-      'Colaboración del equipo',
-      'Roadmap público'
+      'Feature prioritization',
+      'Team collaboration',
+      'Public roadmap'
     ],
     useCases: [
       'Product managers',
       'Startups',
-      'Equipos de desarrollo',
+      'Development teams',
       'Stakeholder communication'
     ],
     demoGuide: {
@@ -1078,48 +1078,48 @@ export const demoKnowledge: Record<string, DemoKnowledgeItem> = {
         {
           action: 'view',
           target: 'Timeline',
-          description: 'La vista de timeline muestra tu roadmap de producto.',
+          description: 'The timeline view shows your product roadmap.',
           overlay: {
             x: 50, y: 50, width: 90, height: 70,
             type: 'view',
-            label: 'Timeline del Roadmap',
-            description: 'Fases, milestones y features organizados en el tiempo.',
+            label: 'Roadmap Timeline',
+            description: 'Phases, milestones, and features organized over time.',
             arrowDirection: 'top'
           }
         },
         {
           action: 'click',
           target: 'Feature',
-          description: 'Haz click en una feature para ver sus detalles.',
+          description: 'Click on a feature to view its details.',
           overlay: {
             x: 40, y: 45, width: 20, height: 12,
             type: 'click',
-            label: 'Detalle de Feature',
-            description: 'Ve descripción, estado, asignados y dependencias.',
+            label: 'Feature Detail',
+            description: 'View description, status, assignees, and dependencies.',
             arrowDirection: 'right'
           }
         },
         {
           action: 'drag',
           target: 'Milestone',
-          description: 'Arrastra para ajustar las fechas del milestone.',
+          description: 'Drag to adjust milestone dates.',
           overlay: {
             x: 60, y: 35, width: 15, height: 8,
             type: 'drag',
-            label: 'Ajustar Fecha',
-            description: 'Mueve el milestone a una nueva fecha.',
+            label: 'Adjust Date',
+            description: 'Move the milestone to a new date.',
             arrowDirection: 'bottom'
           }
         },
         {
           action: 'click',
-          target: 'Compartir',
-          description: 'Genera un link público para compartir el roadmap.',
+          target: 'Share',
+          description: 'Generate a public link to share the roadmap.',
           overlay: {
             x: 90, y: 10, width: 12, height: 6,
             type: 'click',
-            label: 'Compartir',
-            description: 'Crea un enlace público para stakeholders.',
+            label: 'Share',
+            description: 'Create a public link for stakeholders.',
             arrowDirection: 'bottom'
           }
         }
@@ -1128,67 +1128,67 @@ export const demoKnowledge: Record<string, DemoKnowledgeItem> = {
   },
   'workflow-automation': {
     name: 'Workflow Automation',
-    description: 'Automatización de procesos y workflows',
+    description: 'Process and workflow automation',
     features: [
-      'Builder visual de workflows',
-      'Triggers automáticos',
-      'Integraciones',
-      'Logs de ejecución',
-      'Templates de workflows'
+      'Visual workflow builder',
+      'Automatic triggers',
+      'Integrations',
+      'Execution logs',
+      'Workflow templates'
     ],
     useCases: [
-      'Operaciones',
+      'Operations',
       'Marketing automation',
       'DevOps',
-      'Procesos de negocio'
+      'Business processes'
     ],
     demoGuide: {
       steps: [
         {
           action: 'view',
           target: 'Workflows',
-          description: 'Lista de todas tus automatizaciones.',
+          description: 'List of all your automations.',
           overlay: {
             x: 50, y: 50, width: 85, height: 70,
             type: 'view',
-            label: 'Lista de Workflows',
-            description: 'Todos tus workflows con estado, última ejecución y acciones.',
+            label: 'Workflow List',
+            description: 'All your workflows with status, last run, and actions.',
             arrowDirection: 'top'
           }
         },
         {
           action: 'click',
           target: 'Workflow',
-          description: 'Selecciona un workflow para ver su configuración.',
+          description: 'Select a workflow to view its configuration.',
           overlay: {
             x: 50, y: 35, width: 80, height: 12,
             type: 'click',
-            label: 'Abrir Workflow',
-            description: 'Ve los pasos, triggers y configuración del workflow.',
+            label: 'Open Workflow',
+            description: 'View the steps, triggers, and workflow configuration.',
             arrowDirection: 'top'
           }
         },
         {
           action: 'click',
-          target: 'Crear',
-          description: 'Crea un nuevo workflow desde cero o template.',
+          target: 'Create',
+          description: 'Create a new workflow from scratch or template.',
           overlay: {
             x: 90, y: 12, width: 14, height: 6,
             type: 'click',
-            label: 'Nuevo Workflow',
-            description: 'Abre el builder visual para crear automatizaciones.',
+            label: 'New Workflow',
+            description: 'Opens the visual builder to create automations.',
             arrowDirection: 'bottom'
           }
         },
         {
           action: 'click',
           target: 'Toggle',
-          description: 'Activa o desactiva el workflow.',
+          description: 'Enable or disable the workflow.',
           overlay: {
             x: 85, y: 35, width: 10, height: 6,
             type: 'click',
-            label: 'Activar/Desactivar',
-            description: 'El toggle controla si el workflow está activo.',
+            label: 'Enable/Disable',
+            description: 'The toggle controls whether the workflow is active.',
             arrowDirection: 'left'
           }
         }

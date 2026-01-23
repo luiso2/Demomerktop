@@ -1,5 +1,5 @@
 {
-  "name": "square-ui",
+  "name": "merktop-ui",
   "version": "0.1.0",
   "private": true,
   "scripts": {
@@ -20,6 +20,8 @@
     "@vercel/analytics": "^1.6.1",
     "cheerio": "^1.0.0-rc.12",
     "clsx": "^2.1.0",
+    "driver.js": "^1.4.0",
+    "framer-motion": "^12.28.1",
     "mdast-util-to-string": "^4.0.0",
     "mdx-annotations": "^0.1.4",
     "motion": "^10.17.0",

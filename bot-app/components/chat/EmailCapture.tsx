@@ -59,7 +59,7 @@ export function EmailCapture({ templateId, templateName, onSubmit, onSkip }: Pro
             type="email"
             value={email}
             onChange={(e) => setEmail(e.target.value)}
-            placeholder="tu@email.com"
+            placeholder="you@email.com"
             className="w-full px-4 py-3 rounded-xl border border-gray-300 bg-white
                        focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20
                        text-gray-900 placeholder-gray-400 outline-none transition-all"

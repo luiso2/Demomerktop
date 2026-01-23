@@ -43,7 +43,7 @@ export function EmailCapture({ templateName, onSubmit, onSkip }: Props) {
           Would you like to receive the link via email?
         </h3>
         <p className="text-sm text-gray-600">
-          We'll send you access to <strong>{templateName}</strong> so you always have it available.
+          We&apos;ll send you access to <strong>{templateName}</strong> so you always have it available.
         </p>
       </div>
 
@@ -92,7 +92,7 @@ export function EmailCapture({ templateName, onSubmit, onSkip }: Props) {
       </form>
 
       <p className="text-xs text-gray-500 text-center mt-3">
-        🔒 No spam. You'll only receive the demo link.
+        🔒 No spam. You&apos;ll only receive the demo link.
       </p>
     </motion.div>
   )

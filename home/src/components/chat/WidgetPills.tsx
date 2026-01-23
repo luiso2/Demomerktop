@@ -15,7 +15,7 @@ type Props = {
 
 export function WidgetPills({ data, onAction }: Props) {
   return (
-    <div className="flex flex-wrap gap-2">
+    <div data-tour="action-pills" className="flex flex-wrap gap-2">
       {data.map((pill, index) => (
         <motion.button
           key={pill.id}

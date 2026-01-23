@@ -5,7 +5,6 @@ import clsx from 'clsx'
 
 import { Providers } from '@/app/providers'
 import Garlands from '@/components/Garlands'
-import { Analytics } from "@vercel/analytics/next"
 
 import '@/styles/tailwind.css'
 
@@ -22,44 +21,42 @@ const monaSans = localFont({
   weight: '200 900',
 })
 
-const siteUrl = 'https://square.lndev.me'
+const siteUrl = 'https://ui.merktop.com'
 
 export const metadata: Metadata = {
   title: {
-    template: '%s | Square UI by lndev-ui',
-    default: 'Square UI by lndev-ui',
+    template: '%s | Merktop UI',
+    default: 'Merktop UI - Business Templates',
   },
   description:
-    'Collection of beautifully crafted open-source layouts UI built with shadcn/ui.',
+    'Premium business UI templates for every industry. Real Estate, CRM, E-commerce, HR, Legal, and more.',
   openGraph: {
     type: 'website',
     locale: 'en_US',
     url: siteUrl,
-    siteName: 'Square UI',
+    siteName: 'Merktop UI',
     images: [
       {
         url: `${siteUrl}/banner.png`,
         width: 2560,
         height: 1440,
-        alt: 'Square UI by lndev-ui',
+        alt: 'Merktop UI - Business Templates',
       },
     ],
   },
   twitter: {
     card: 'summary_large_image',
-    site: '@ln_dev7',
-    creator: '@ln_dev7',
     images: [
       {
         url: `${siteUrl}/banner.png`,
         width: 2560,
         height: 1440,
-        alt: 'Square UI',
+        alt: 'Merktop UI',
       },
     ],
   },
-  authors: [{ name: 'Leonel NGOYA', url: 'https://lndev.me/' }],
-  keywords: ['ui', 'lndev', 'components', 'template'],
+  authors: [{ name: 'Merktop' }],
+  keywords: ['ui', 'templates', 'business', 'dashboard', 'merktop', 'crm', 'ecommerce', 'real estate'],
 }
 
 export default function RootLayout({
@@ -76,7 +73,6 @@ export default function RootLayout({
       <body className="flex min-h-full flex-col bg-white dark:bg-gray-950">
         <Providers>{children}</Providers>
         <Garlands />
-        <Analytics />
       </body>
     </html>
   )

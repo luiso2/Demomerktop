@@ -1,0 +1,20 @@
+🚀 Merktop's Demo System - Railway Services
+============================================
+
+ai-whatsapp-assistant: DEPLOYED
+appointments: DEPLOYED
+b2b-lead-hunter: DEPLOYED
+business-analytics: DEPLOYED
+crm-sales: DEPLOYED
+delivery-logistics: DEPLOYED
+ecommerce-stats: DEPLOYED
+email-campaigns: DEPLOYED
+finance-tracker: DEPLOYED
+hr-management: DEPLOYED
+job-candidates: DEPLOYED
+legal-documents: DEPLOYED
+product-roadmap: DEPLOYED
+project-kanban: DEPLOYED
+real-estate: DEPLOYED
+resource-library: DEPLOYED
+workflow-automation: DEPLOYED

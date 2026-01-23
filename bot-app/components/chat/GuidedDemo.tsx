@@ -28,29 +28,29 @@ export function GuidedDemo({ demoId, demoName, demoUrl, onClose }: Props) {
   // Demo guides stored locally for now
   const localGuides: Record<string, DemoStep[]> = {
     'real-estate': [
-      { narration: 'Bienvenido a Real Estate. Esta plataforma te permite gestionar propiedades de alquiler con un mapa interactivo.' },
-      { narration: 'En la parte superior tienes filtros para buscar por precio, habitaciones y ubicacion.' },
-      { narration: 'Cada propiedad muestra fotos, descripcion y precio. Puedes hacer clic para ver mas detalles.' },
-      { narration: 'El dashboard del propietario te da estadisticas de ocupacion y pagos.' },
+      { narration: 'Welcome to Real Estate. This platform allows you to manage rental properties with an interactive map.' },
+      { narration: 'At the top you have filters to search by price, bedrooms, and location.' },
+      { narration: 'Each property shows photos, description, and price. Click to see more details.' },
+      { narration: 'The owner dashboard gives you occupancy and payment statistics.' },
     ],
     'b2b-lead-hunter': [
-      { narration: 'Este es B2B Lead Hunter, tu CRM para prospeccion de clientes.' },
-      { narration: 'El dashboard muestra tus KPIs: leads nuevos, tasa de conversion, y revenue proyectado.' },
-      { narration: 'El pipeline visual te permite arrastrar deals entre etapas.' },
-      { narration: 'Cada lead tiene historial completo de interacciones y notas.' },
+      { narration: 'This is B2B Lead Hunter, your CRM for client prospecting.' },
+      { narration: 'The dashboard shows your KPIs: new leads, conversion rate, and projected revenue.' },
+      { narration: 'The visual pipeline allows you to drag deals between stages.' },
+      { narration: 'Each lead has a complete history of interactions and notes.' },
     ],
     'ai-whatsapp-assistant': [
-      { narration: 'AI WhatsApp Assistant automatiza tu atencion al cliente via WhatsApp.' },
-      { narration: 'La interfaz muestra todas las conversaciones activas.' },
-      { narration: 'La IA responde automaticamente basandose en tu base de conocimiento.' },
-      { narration: 'Puedes tomar control manual en cualquier momento.' },
+      { narration: 'AI WhatsApp Assistant automates your customer service via WhatsApp.' },
+      { narration: 'The interface shows all active conversations.' },
+      { narration: 'The AI responds automatically based on your knowledge base.' },
+      { narration: 'You can take manual control at any time.' },
     ],
   }
 
   const currentGuide = localGuides[demoId] || [
-    { narration: 'Bienvenido a este demo. Explora las funcionalidades disponibles.' },
-    { narration: 'Esta herramienta esta disenada para mejorar tu productividad.' },
-    { narration: 'Prueba las diferentes secciones del menu.' },
+    { narration: 'Welcome to this demo. Explore the available features.' },
+    { narration: 'This tool is designed to improve your productivity.' },
+    { narration: 'Try the different sections in the menu.' },
   ]
 
   useEffect(() => {
@@ -100,7 +100,7 @@ export function GuidedDemo({ demoId, demoName, demoUrl, onClose }: Props) {
           </div>
           <div>
             <h3 className="font-semibold text-gray-900">{demoName}</h3>
-            <p className="text-xs text-gray-500">Demo Interactivo</p>
+            <p className="text-xs text-gray-500">Interactive Demo</p>
           </div>
         </div>
         <button
@@ -124,7 +124,7 @@ export function GuidedDemo({ demoId, demoName, demoUrl, onClose }: Props) {
             className="bg-white/80 backdrop-blur-sm rounded-2xl p-6 shadow-lg border border-gray-100"
           >
             <p className="text-center text-gray-700 mb-6">
-              Como quieres explorar el demo?
+              How would you like to explore the demo?
             </p>
             <div className="grid grid-cols-2 gap-4">
               <button
@@ -137,8 +137,8 @@ export function GuidedDemo({ demoId, demoName, demoUrl, onClose }: Props) {
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
                   </svg>
                 </div>
-                <h4 className="font-medium text-gray-900">Explorar Solo</h4>
-                <p className="text-xs text-gray-500 mt-1">Navega libremente por el demo</p>
+                <h4 className="font-medium text-gray-900">Explore Solo</h4>
+                <p className="text-xs text-gray-500 mt-1">Navigate freely through the demo</p>
               </button>
 
               <button
@@ -150,8 +150,8 @@ export function GuidedDemo({ demoId, demoName, demoUrl, onClose }: Props) {
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z" />
                   </svg>
                 </div>
-                <h4 className="font-medium text-gray-900">Guia del Bot</h4>
-                <p className="text-xs text-gray-500 mt-1">Te muestro paso a paso</p>
+                <h4 className="font-medium text-gray-900">Bot Guide</h4>
+                <p className="text-xs text-gray-500 mt-1">I'll show you step by step</p>
               </button>
             </div>
           </motion.div>
@@ -192,13 +192,13 @@ export function GuidedDemo({ demoId, demoName, demoUrl, onClose }: Props) {
                 onClick={() => setMode('choose')}
                 className="text-sm text-gray-500 hover:text-gray-700"
               >
-                Volver a opciones
+                Back to options
               </button>
               <button
                 onClick={startGuidedDemo}
                 className="px-4 py-2 bg-purple-600 text-white rounded-lg text-sm font-medium hover:bg-purple-700 transition-colors"
               >
-                Activar guia del bot
+                Enable bot guide
               </button>
             </div>
           </motion.div>
@@ -231,7 +231,7 @@ export function GuidedDemo({ demoId, demoName, demoUrl, onClose }: Props) {
                     <span className="animate-ping absolute inline-flex h-2 w-2 rounded-full bg-green-400 opacity-75"></span>
                     <span className="relative inline-flex rounded-full h-2 w-2 bg-green-500"></span>
                   </span>
-                  <span className="text-xs text-green-400">Bot Activo</span>
+                  <span className="text-xs text-green-400">Bot Active</span>
                 </div>
               </div>
 
@@ -277,7 +277,7 @@ export function GuidedDemo({ demoId, demoName, demoUrl, onClose }: Props) {
                 onClick={() => setMode('self')}
                 className="text-sm text-gray-500 hover:text-gray-700"
               >
-                Explorar solo
+                Explore solo
               </button>
               <div className="flex items-center gap-2">
                 <button
@@ -294,7 +294,7 @@ export function GuidedDemo({ demoId, demoName, demoUrl, onClose }: Props) {
                   disabled={currentStep === currentGuide.length - 1}
                   className="px-4 py-2 bg-blue-600 text-white rounded-lg text-sm font-medium hover:bg-blue-700 disabled:opacity-50 disabled:cursor-not-allowed transition-colors flex items-center gap-2"
                 >
-                  {currentStep === currentGuide.length - 1 ? 'Finalizado' : 'Siguiente'}
+                  {currentStep === currentGuide.length - 1 ? 'Done' : 'Next'}
                   {currentStep < currentGuide.length - 1 && (
                     <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />

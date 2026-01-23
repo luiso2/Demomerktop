@@ -8,15 +8,50 @@ import {
   TooltipProvider,
   TooltipTrigger,
 } from "@/components/ui/tooltip";
-
-const actions = [
-  { icon: Upload, label: "Upload File", shortcut: "⌘U" },
-  { icon: FolderPlus, label: "New Folder", shortcut: "⌘N" },
-  { icon: Link2, label: "Share Link", shortcut: "⌘L" },
-  { icon: FileUp, label: "Import", shortcut: "⌘I" },
-];
+import { useDemoNavigation } from "@/hooks/use-demo-navigation";
 
 export function QuickActions() {
+  const { navigate, showSuccess, showInfo } = useDemoNavigation();
+
+  const handleUploadFile = () => {
+    showInfo({
+      title: "Upload File",
+      description: "Opening file picker...",
+    });
+    navigate("/documents/upload");
+  };
+
+  const handleNewFolder = () => {
+    showSuccess({
+      title: "New Folder",
+      description: "Creating new folder...",
+    });
+    navigate("/documents/new-folder");
+  };
+
+  const handleShareLink = () => {
+    navigator.clipboard.writeText(window.location.href);
+    showSuccess({
+      title: "Link Copied",
+      description: "Share link copied to clipboard!",
+    });
+  };
+
+  const handleImport = () => {
+    showInfo({
+      title: "Import Files",
+      description: "Opening import dialog...",
+    });
+    navigate("/documents/import");
+  };
+
+  const actions = [
+    { icon: Upload, label: "Upload File", shortcut: "⌘U", onClick: handleUploadFile },
+    { icon: FolderPlus, label: "New Folder", shortcut: "⌘N", onClick: handleNewFolder },
+    { icon: Link2, label: "Share Link", shortcut: "⌘L", onClick: handleShareLink },
+    { icon: FileUp, label: "Import", shortcut: "⌘I", onClick: handleImport },
+  ];
+
   return (
     <TooltipProvider>
       <div className="flex items-center gap-1 p-1 rounded-xl border bg-card">
@@ -27,6 +62,7 @@ export function QuickActions() {
                 variant="ghost"
                 size="icon"
                 className="size-9 rounded-lg"
+                onClick={action.onClick}
               >
                 <action.icon className="size-4" />
               </Button>
@@ -43,4 +79,3 @@ export function QuickActions() {
     </TooltipProvider>
   );
 }
-

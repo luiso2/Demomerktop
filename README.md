@@ -1,55 +1,116 @@
-# Square UI
+# Merktop UI
 
-Collection of beautifully crafted open-source layouts UI built with Next.js and shadcn/ui.
+Premium business UI templates for every industry. Powered by AI Commander - an intelligent bot that guides users to their perfect template.
 
-## Sponsors
+## Live URLs
 
-This project is sponsored by:
+| Service | URL |
+|---------|-----|
+| **Landing Page** | https://merktop-home-production.up.railway.app |
+| **AI Commander Bot** | https://merktop-bot-production.up.railway.app |
 
-- <a href="https://pro.lndev.me/" target="_blank">Square UI Pro</a> : Premium UI templates that accelerate your development.
+## How It Works
 
-- <a href="https://ui.lndev.me/" target="_blank">lndev/ui</a> : Fine components coded by lndev.
+1. **AI Commander** - Intelligent chatbot with fullscreen glass UI guides users
+2. **Industry Detection** - Bot identifies client's industry through conversation
+3. **Template Matching** - Uses knowledge base to find relevant templates
+4. **Lead Capture** - Captures email before showing demo (optional)
+5. **Demo Delivery** - Shows live demo in iframe or sends link via email
 
-[Become a sponsor](https://ecaefmew.mychariow.shop/prd_3cu1s0)
+## Templates Catalog
 
-## Templates
+See `templates-catalog.json` for the complete catalog with:
+- Industry keywords (EN/ES)
+- Demo URLs
+- Descriptions
+- Use cases
 
-> **Note:** Templates using Radix UI are located in `templates/`, while templates using Base UI are in `templates-baseui/`.
+## Industries Covered
 
-| Template              | Description                                                                                                      | Live Demo                                                   | GitHub (Radix UI)                                                                      | GitHub (Base UI)                                                                        | Design                                   |
-| --------------------- | ---------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------- | -------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------- | ---------------------------------------- |
-| **Rentals**           | Modern rental property platform with interactive map, property listings, filters, and search.                    | [View Demo](https://square-ui-rentals.vercel.app)          | [Source](https://github.com/ln-dev7/square-ui/tree/master/templates/rentals)           | [Source](https://github.com/ln-dev7/square-ui/tree/master/templates-baseui/rentals)     | [LN](https://x.com/ln_dev7)              |
-| **Bookmarks**         | Modern bookmarks manager with collections, tags, favorites, archive, and trash.                                  | [View Demo](https://square-ui-bookmarks.vercel.app)         | [Source](https://github.com/ln-dev7/square-ui/tree/master/templates/bookmarks)         | [Source](https://github.com/ln-dev7/square-ui/tree/master/templates-baseui/bookmarks)   | [LN](https://x.com/ln_dev7)              |
-| **Maps**              | Modern maps dashboard with location search, favorites, recents, and interactive map controls.                    | [View Demo](https://square-ui-maps.vercel.app)              | [Source](https://github.com/ln-dev7/square-ui/tree/master/templates/maps)              | [Source](https://github.com/ln-dev7/square-ui/tree/master/templates-baseui/maps)        | [LN](https://x.com/ln_dev7)              |
-| **Files**             | Modern file manager with folders, storage overview, file grid/list view, and navigation.                         | [View Demo](https://square-ui-files.vercel.app)             | [Source](https://github.com/ln-dev7/square-ui/tree/master/templates/files)             | [Source](https://github.com/ln-dev7/square-ui/tree/master/templates-baseui/files)       | [LN](https://x.com/ln_dev7)              |
-| **Dashboard 4**       | Modern dashboard with workgroups, multi-line leads chart, top performers, and lead management table.             | [View Demo](https://square-ui-dashboard-4.vercel.app)       | [Source](https://github.com/ln-dev7/square-ui/tree/master/templates/dashboard-4)       | [Source](https://github.com/ln-dev7/square-ui/tree/master/templates-baseui/dashboard-4) | [Augustas](https://x.com/AugustasDesign) |
-| **Leads**             | Modern leads management dashboard with statistics, charts, and data table with filters.                          | [View Demo](https://square-ui-leads.vercel.app)             | [Source](https://github.com/ln-dev7/square-ui/tree/master/templates/leads)             | [Source](https://github.com/ln-dev7/square-ui/tree/master/templates-baseui/leads)       | [Rico](https://x.com/_heyrico)           |
-| **Dashboard 3**       | Modern HR dashboard with financial flow chart, employee list with filters, and layout customization.             | [View Demo](https://square-ui-dashboard-3.vercel.app)       | [Source](https://github.com/ln-dev7/square-ui/tree/master/templates/dashboard-3)       | [Source](https://github.com/ln-dev7/square-ui/tree/master/templates-baseui/dashboard-3) | [Rico](https://x.com/_heyrico)           |
-| **Dashboard 2**       | Modern CRM dashboard with revenue charts, lead sources, deals table with pagination, and filters.                | [View Demo](https://square-ui-dashboard-2.vercel.app)       | [Source](https://github.com/ln-dev7/square-ui/tree/master/templates/dashboard-2)       |                                                                                         | [Rico](https://x.com/_heyrico)           |
-| **Employees**         | Modern employee management dashboard with statistics, hire/exit charts, and data table.                          | [View Demo](https://square-ui-employees.vercel.app)         | [Source](https://github.com/ln-dev7/square-ui/tree/master/templates/employees)         |                                                                                         | [Rico](https://x.com/_heyrico)           |
-| **Payrolls**          | Modern payroll management dashboard with expense charts, filters, and data table.                                | [View Demo](https://square-ui-payrolls.vercel.app)          | [Source](https://github.com/ln-dev7/square-ui/tree/master/templates/payrolls)          |                                                                                         | [Rico](https://x.com/_heyrico)           |
-| **Tasks**             | Modern task management dashboard with statistics, charts, and kanban board.                                      | [View Demo](https://square-ui-tasks.vercel.app)             | [Source](https://github.com/ln-dev7/square-ui/tree/master/templates/tasks)             |                                                                                         | [Rico](https://x.com/_heyrico)           |
-| **Projects Timeline** | Timeline interface for managing projects.                                                                        | [View Demo](https://square-ui-projects-timeline.vercel.app) | [Source](https://github.com/ln-dev7/square-ui/tree/master/templates/projects-timeline) |                                                                                         | [Rico](https://x.com/_heyrico)           |
-| **Calendar**          | Modern calendar interface with week view, event management, and scheduling.                                      | [View Demo](https://square-ui-calendar.vercel.app)          | [Source](https://github.com/ln-dev7/square-ui/tree/master/templates/calendar)          | [Source](https://github.com/ln-dev7/square-ui/tree/master/templates-baseui/calendar)    | [Rico](https://x.com/_heyrico)           |
-| **Dashboard**         | Modern dashboard interface with statistics, charts, people table, and recent documents.                          | [View Demo](https://square-ui-dashboard-1.vercel.app)       | [Source](https://github.com/ln-dev7/square-ui/tree/master/templates/dashboard-1)       |                                                                                         | [Augustas](https://x.com/AugustasDesign) |
-| **Chat**              | Modern AI chat interface with conversation history and intelligent assistant.                                    | [View Demo](https://square-ui-chat.vercel.app)              | [Source](https://github.com/ln-dev7/square-ui/tree/master/templates/chat)              |                                                                                         | [Rico](https://x.com/_heyrico)           |
-| **Emails**            | Modern email client interface with inbox, folders, and email details.                                            | [View Demo](https://square-ui-emails.vercel.app)            | [Source](https://github.com/ln-dev7/square-ui/tree/master/templates/emails)            | [Source](https://github.com/ln-dev7/square-ui/tree/master/templates-baseui/emails)      | [Rico](https://x.com/_heyrico)           |
-| **Task Management**   | Simple board interface for managing tasks.                                                                       | [View Demo](https://square-ui-task-management.vercel.app)   | [Source](https://github.com/ln-dev7/square-ui/tree/master/templates/task-management)   |                                                                                         | [Rico](https://x.com/_heyrico)           |
-| **Circle**            | Project management interface inspired by Linear. This application allows tracking of issues, projects and teams. | [View Demo](https://circle.lndev.me)                        | [Source](https://github.com/ln-dev7/circle)                                            |                                                                                         | Inspired by Linear                       |
+| Industry | Template |
+|----------|----------|
+| Real Estate | real-estate |
+| Lead Generation | b2b-lead-hunter |
+| AI/Chatbots | ai-whatsapp-assistant |
+| Email Marketing | email-campaigns |
+| Analytics | business-analytics |
+| CRM/Sales | crm-sales |
+| Human Resources | hr-management |
+| E-commerce | ecommerce-stats |
+| Recruitment | job-candidates |
+| Finance | finance-tracker |
+| Project Management | project-kanban |
+| Scheduling | appointments |
+| Legal | legal-documents |
+| Logistics | delivery-logistics |
+| Knowledge Base | resource-library |
+| Product Management | product-roadmap |
+| Automation | workflow-automation |
 
-## 🛠️ Technologies
+## Local Development
 
-- **Framework**: [Next.js](https://nextjs.org/)
-- **Langage**: [TypeScript](https://www.typescriptlang.org/)
-- **UI Components**: [shadcn/ui](https://ui.shadcn.com/)
-- **Styling**: [Tailwind CSS](https://tailwindcss.com/)
+```bash
+cd home
+npm install
+npm run dev
+```
 
-## Star History
+## Adding New Templates
 
-<a href="https://www.star-history.com/#ln-dev7/square-ui&Date">
- <picture>
-   <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/svg?repos=ln-dev7/square-ui&type=Date&theme=dark" />
-   <source media="(prefers-color-scheme: light)" srcset="https://api.star-history.com/svg?repos=ln-dev7/square-ui&type=Date" />
-   <img alt="Star History Chart" src="https://api.star-history.com/svg?repos=ln-dev7/square-ui&type=Date" />
- </picture>
-</a>
+1. Add template folder to `templates/`
+2. Update `templates-catalog.json` with metadata
+3. Deploy to Railway: `railway add -s template-name`
+4. Update landing page `page.mdx`
+
+## Project Structure
+
+```
+merktop-ui/
+├── home/                    # Landing page (Next.js 14)
+├── bot-app/                 # AI Commander bot (Next.js 16)
+├── templates/               # All 17 UI templates
+├── templates-baseui/        # Base UI variants
+├── templates-catalog.json   # Bot matching metadata
+├── RAILWAY_URLS.md         # Deployed URLs
+└── deploy-services.sh      # Railway deploy script
+```
+
+## Architecture
+
+```
+┌─────────────────────────────────────────────────────────┐
+│                    MERKTOP UI LANDING                   │
+│            https://merktop-home-production...           │
+│                    ┌─────────────┐                      │
+│                    │  AI Button  │ ────────┐            │
+│                    └─────────────┘         │            │
+└────────────────────────────────────────────┼────────────┘
+                                             │
+                                             ▼
+┌─────────────────────────────────────────────────────────┐
+│              AI COMMANDER (merktop-bot)                 │
+│           https://merktop-bot-production...             │
+│  ┌────────────────────────────────────────────────┐    │
+│  │  Glass UI Chat                                  │    │
+│  │  - Widget-based interactions                    │    │
+│  │  - Industry matching                            │    │
+│  │  - Email lead capture                           │    │
+│  │  - Demo iframe preview                          │    │
+│  └────────────────────────────────────────────────┘    │
+└─────────────────────────────────────────────────────────┘
+                            │
+                            ▼ (controls 17 demos)
+┌─────────────────────────────────────────────────────────┐
+│  17 DEMO SERVICES on Railway                            │
+│  - real-estate    - crm-sales    - finance-tracker      │
+│  - b2b-lead-hunter - hr-management - project-kanban     │
+│  ... and 11 more                                        │
+└─────────────────────────────────────────────────────────┘
+```
+
+## Railway Project
+
+- Project: Demo
+- ID: 388d390a-7b4f-4c78-b5ad-9cb9fb75f0cb
+- Dashboard: https://railway.com/project/388d390a-7b4f-4c78-b5ad-9cb9fb75f0cb
+- Total Services: 19 (17 demos + home + bot)

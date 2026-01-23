@@ -8,6 +8,7 @@ import { WidgetPills } from './WidgetPills'
 import { WidgetGrid } from './WidgetGrid'
 import { DemoPreview } from './DemoPreview'
 import { EmailCapture } from './EmailCapture'
+import { ProductTour, ProductTourStyles } from './ProductTour'
 import { templates, getTemplatesByIndustry, getAllIndustries } from '@/lib/templates'
 
 type Message = {
@@ -106,7 +107,7 @@ export function ChatBot() {
               { id: 'tech', label: '💻 Technology', action: 'sector_tech' },
               { id: 'services', label: '🏢 Services', action: 'sector_services' },
               { id: 'retail', label: '🛒 Retail/Sales', action: 'sector_retail' },
-              { id: 'other', label: '🔧 Other', action: 'sector_other' },
+              { id: 'health', label: '🏥 Health', action: 'sector_health' },
             ]
           }
         })
@@ -121,8 +122,8 @@ export function ChatBot() {
             type: 'pills',
             data: [
               { id: 'ai', label: '🤖 AI/Chatbots', action: 'show_ai' },
-              { id: 'saas', label: '📊 SaaS/Dashboard', action: 'show_saas' },
-              { id: 'automation', label: '⚡ Automation', action: 'show_automation' },
+              { id: 'saas', label: '💻 SaaS/Software', action: 'show_saas' },
+              { id: 'tech', label: '⚡ Technology', action: 'show_tech' },
             ]
           }
         })
@@ -137,9 +138,9 @@ export function ChatBot() {
             type: 'pills',
             data: [
               { id: 'legal', label: '⚖️ Legal', action: 'show_legal' },
-              { id: 'consulting', label: '💼 Consulting', action: 'show_consulting' },
-              { id: 'hr', label: '👥 Human Resources', action: 'show_hr' },
-              { id: 'finance', label: '💰 Finance', action: 'show_finance' },
+              { id: 'finance', label: '💰 Finance/Insurance', action: 'show_finance' },
+              { id: 'home', label: '🏠 Home Services', action: 'show_home_services' },
+              { id: 'creative', label: '🎨 Creative/Events', action: 'show_creative' },
             ]
           }
         })
@@ -149,51 +150,64 @@ export function ChatBot() {
         addMessage({ type: 'user', content: 'Retail/Sales' })
         await simulateBotResponse({
           type: 'bot',
-          content: 'What aspect of your business needs improvement?',
+          content: 'What type of retail business?',
           widget: {
             type: 'pills',
             data: [
-              { id: 'ecommerce', label: '🛍️ E-commerce', action: 'show_ecommerce' },
-              { id: 'crm', label: '📈 CRM/Sales', action: 'show_crm' },
-              { id: 'leads', label: '🎯 Lead Generation', action: 'show_leads' },
+              { id: 'ecommerce', label: '🛒 E-commerce', action: 'show_ecommerce' },
+              { id: 'beauty', label: '💇 Beauty/Wellness', action: 'show_beauty' },
+              { id: 'automotive', label: '🚗 Automotive', action: 'show_automotive' },
+              { id: 'fitness', label: '🏋️ Fitness/Sports', action: 'show_fitness' },
             ]
           }
         })
         break
 
-      case 'sector_other':
-        addMessage({ type: 'user', content: 'Other sector' })
+      case 'sector_health':
+        addMessage({ type: 'user', content: 'Health' })
         await simulateBotResponse({
           type: 'bot',
-          content: 'Tell me more about your business. What industry or area interests you?',
+          content: 'What type of health business?',
           widget: {
-            type: 'cards',
-            data: getAllIndustries()
+            type: 'pills',
+            data: [
+              { id: 'health', label: '🏥 Medical/Pharmacy', action: 'show_health' },
+              { id: 'beauty', label: '💇 Beauty/Spa', action: 'show_beauty' },
+              { id: 'fitness', label: '🏋️ Fitness/Gym', action: 'show_fitness' },
+            ]
           }
         })
         break
 
       case 'show_ai':
       case 'show_saas':
-      case 'show_automation':
+      case 'show_tech':
       case 'show_legal':
-      case 'show_consulting':
-      case 'show_hr':
       case 'show_finance':
+      case 'show_home_services':
+      case 'show_creative':
       case 'show_ecommerce':
-      case 'show_crm':
-      case 'show_leads':
+      case 'show_beauty':
+      case 'show_automotive':
+      case 'show_fitness':
+      case 'show_health':
+      case 'show_real_estate':
+      case 'show_entertainment':
         const industryMap: Record<string, string> = {
           'show_ai': 'ai',
-          'show_saas': 'analytics',
-          'show_automation': 'automation',
+          'show_saas': 'saas',
+          'show_tech': 'tech',
           'show_legal': 'legal',
-          'show_consulting': 'scheduling',
-          'show_hr': 'hr',
           'show_finance': 'finance',
+          'show_home_services': 'home services',
+          'show_creative': 'creative',
           'show_ecommerce': 'ecommerce',
-          'show_crm': 'crm',
-          'show_leads': 'lead generation',
+          'show_beauty': 'beauty',
+          'show_automotive': 'automotive',
+          'show_fitness': 'fitness',
+          'show_health': 'health',
+          'show_real_estate': 'real estate',
+          'show_entertainment': 'entertainment',
         }
         const industry = industryMap[action]
         const matchedTemplates = getTemplatesByIndustry(industry)
@@ -218,14 +232,18 @@ export function ChatBot() {
         break
 
       case 'select_industry':
+        if (!data?.industry) {
+          console.error('select_industry: missing industry data')
+          break
+        }
         const selectedTemplates = getTemplatesByIndustry(data.industry)
-        addMessage({ type: 'user', content: `View ${data.name}` })
+        addMessage({ type: 'user', content: `View ${data.name || data.industry}` })
         setCurrentFlow('demo')
 
         await simulateBotResponse([
           {
             type: 'bot',
-            content: `Here are the templates for ${data.name}:`,
+            content: `Here are the templates for ${data.name || data.industry}:`,
           },
           {
             type: 'bot',
@@ -308,17 +326,23 @@ export function ChatBot() {
         <div className="absolute top-1/2 left-1/2 w-72 h-72 bg-pink-200 rounded-full mix-blend-multiply filter blur-3xl opacity-20 animate-pulse" />
       </div>
 
+      {/* Product Tour */}
+      <ProductTour />
+      <ProductTourStyles />
+
       {/* Header */}
-      <header className="relative z-10 flex items-center justify-between px-6 py-4">
-        <div className="flex items-center gap-3">
-          <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-br from-blue-500 to-purple-600 shadow-lg">
-            <span className="text-lg font-bold text-white">M</span>
-          </div>
+      <header data-tour="chat-header" className="relative z-10 flex items-center justify-between px-6 py-4">
+        <a href="https://merktop.com" target="_blank" rel="noopener noreferrer" className="flex items-center gap-3 hover:opacity-80 transition-opacity">
+          <img
+            src="/logo.png"
+            alt="Merktop"
+            className="h-10 w-10 rounded-xl shadow-lg object-contain"
+          />
           <div>
-            <h1 className="text-lg font-semibold text-gray-900">Merktop UI</h1>
+            <h1 className="text-lg font-semibold text-gray-900">Merktop</h1>
             <p className="text-xs text-gray-500">AI Template Assistant</p>
           </div>
-        </div>
+        </a>
         <div className="flex items-center gap-2">
           <span className="flex h-2 w-2 rounded-full bg-green-400 animate-pulse" />
           <span className="text-sm text-gray-600">Online</span>
@@ -326,7 +350,7 @@ export function ChatBot() {
       </header>
 
       {/* Chat Messages */}
-      <main className="relative z-10 flex-1 overflow-y-auto px-4 pb-4">
+      <main data-tour="chat-messages" className="relative z-10 flex-1 overflow-y-auto px-4 pb-4">
         <div className="mx-auto max-w-3xl space-y-4 py-4">
           <AnimatePresence>
             {messages.map((message) => (
@@ -393,9 +417,14 @@ export function ChatBot() {
       {/* Footer */}
       <footer className="relative z-10 border-t border-gray-200/50 bg-white/50 backdrop-blur-xl px-6 py-4">
         <div className="mx-auto max-w-3xl flex items-center justify-between">
-          <p className="text-xs text-gray-500">
-            Powered by Merktop AI
-          </p>
+          <a
+            href="https://merktop.com"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="text-xs text-gray-500 hover:text-blue-600 transition-colors"
+          >
+            Powered by <span className="font-medium">Merktop</span>
+          </a>
           <button
             onClick={() => handleWidgetAction('back_to_start')}
             className="text-xs text-blue-600 hover:text-blue-700 font-medium"

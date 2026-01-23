@@ -176,11 +176,11 @@ export function DemoOverlay({ step, isActive }: Props) {
             </div>
             <div>
               <span className="text-xs text-emerald-600 font-medium uppercase tracking-wide">
-                {step.type === 'click' && 'Haz click'}
-                {step.type === 'scroll' && 'Desplázate'}
-                {step.type === 'view' && 'Observa'}
-                {step.type === 'type' && 'Escribe'}
-                {step.type === 'drag' && 'Arrastra'}
+                {step.type === 'click' && 'Click'}
+                {step.type === 'scroll' && 'Scroll'}
+                {step.type === 'view' && 'View'}
+                {step.type === 'type' && 'Type'}
+                {step.type === 'drag' && 'Drag'}
               </span>
               <h4 className="font-semibold text-gray-900">{step.label}</h4>
             </div>
@@ -201,7 +201,7 @@ export function DemoOverlay({ step, isActive }: Props) {
               >
                 <div className="w-2 h-2 rounded-full bg-emerald-500" />
               </motion.div>
-              <span>Haz click en el área resaltada para continuar</span>
+              <span>Click on the highlighted area to continue</span>
             </div>
           )}
 
@@ -215,7 +215,7 @@ export function DemoOverlay({ step, isActive }: Props) {
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 14l-7 7m0 0l-7-7m7 7V3" />
                 </svg>
               </motion.div>
-              <span>Desplázate hacia abajo para continuar</span>
+              <span>Scroll down to continue</span>
             </div>
           )}
 
@@ -224,7 +224,7 @@ export function DemoOverlay({ step, isActive }: Props) {
               <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
               </svg>
-              <span>Tómate un momento para observar</span>
+              <span>Take a moment to observe</span>
             </div>
           )}
         </div>

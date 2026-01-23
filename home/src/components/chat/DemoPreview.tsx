@@ -1,7 +1,9 @@
 'use client'
 
-import { useState } from 'react'
-import { motion } from 'framer-motion'
+import { useState, useRef, useEffect } from 'react'
+import { motion, AnimatePresence } from 'framer-motion'
+import { DemoTour } from './DemoTour'
+import { demoKnowledge } from '@/lib/demo-knowledge'
 
 type TemplateData = {
   id: string
@@ -17,73 +19,301 @@ type Props = {
 
 export function DemoPreview({ data, onAction }: Props) {
   const [isLoading, setIsLoading] = useState(true)
+  const [isFullscreen, setIsFullscreen] = useState(false)
+  const [showTour, setShowTour] = useState(false)
+  const containerRef = useRef<HTMLDivElement>(null)
+
+  // Check if this demo has a tour available
+  const hasTour = Boolean(demoKnowledge[data.id]?.demoGuide?.steps?.length)
+
+  // Handle ESC key to exit fullscreen
+  useEffect(() => {
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape' && isFullscreen) {
+        setIsFullscreen(false)
+      }
+    }
+    window.addEventListener('keydown', handleKeyDown)
+    return () => window.removeEventListener('keydown', handleKeyDown)
+  }, [isFullscreen])
+
+  // Lock body scroll when fullscreen
+  useEffect(() => {
+    if (isFullscreen) {
+      document.body.style.overflow = 'hidden'
+    } else {
+      document.body.style.overflow = ''
+    }
+    return () => {
+      document.body.style.overflow = ''
+    }
+  }, [isFullscreen])
+
+  const toggleFullscreen = () => {
+    setIsFullscreen(!isFullscreen)
+  }
+
+  const startTour = () => {
+    setShowTour(true)
+  }
 
   return (
-    <motion.div
-      initial={{ opacity: 0, scale: 0.95 }}
-      animate={{ opacity: 1, scale: 1 }}
-      className="rounded-2xl bg-white/95 backdrop-blur-sm border border-gray-200 shadow-xl overflow-hidden"
-    >
-      {/* Header */}
-      <div className="flex items-center justify-between px-4 py-3 bg-gray-50 border-b border-gray-200">
-        <div className="flex items-center gap-3">
-          <div className="flex gap-1.5">
-            <span className="w-3 h-3 rounded-full bg-red-400" />
-            <span className="w-3 h-3 rounded-full bg-yellow-400" />
-            <span className="w-3 h-3 rounded-full bg-green-400" />
-          </div>
-          <span className="text-sm font-medium text-gray-700">{data.name}</span>
-        </div>
-        <div className="flex items-center gap-2">
-          <a
-            href={data.url}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="px-3 py-1.5 rounded-lg bg-blue-600 text-white text-xs font-medium
-                       hover:bg-blue-700 transition-colors flex items-center gap-1"
-          >
-            Open in new tab ↗
-          </a>
-        </div>
-      </div>
-
-      {/* Iframe Container - LARGER SIZE */}
-      <div className="relative h-[70vh] min-h-[500px] max-h-[800px] bg-gray-100">
-        {isLoading && (
-          <div className="absolute inset-0 flex items-center justify-center bg-gray-50">
-            <div className="flex flex-col items-center gap-3">
-              <div className="w-10 h-10 border-4 border-blue-200 border-t-blue-600 rounded-full animate-spin" />
-              <span className="text-sm text-gray-500">Loading demo...</span>
+    <>
+      {/* Normal View in Chat */}
+      <motion.div
+        ref={containerRef}
+        initial={{ opacity: 0, scale: 0.95 }}
+        animate={{ opacity: 1, scale: 1 }}
+        className={`rounded-2xl bg-white/95 backdrop-blur-sm border border-gray-200 shadow-xl overflow-hidden ${
+          isFullscreen ? 'hidden' : ''
+        }`}
+      >
+        {/* Header with gradient */}
+        <div className="flex items-center justify-between px-4 py-3 bg-gradient-to-r from-slate-800 to-slate-900 border-b border-slate-700">
+          <div className="flex items-center gap-3">
+            <div className="flex gap-1.5">
+              <span className="w-3 h-3 rounded-full bg-red-500 hover:bg-red-400 transition-colors cursor-pointer" />
+              <span className="w-3 h-3 rounded-full bg-yellow-500 hover:bg-yellow-400 transition-colors cursor-pointer" />
+              <span className="w-3 h-3 rounded-full bg-green-500 hover:bg-green-400 transition-colors cursor-pointer" />
+            </div>
+            <div className="flex items-center gap-2 px-3 py-1 rounded-md bg-slate-700/50">
+              <span className="text-xs text-slate-400">🔒</span>
+              <span className="text-xs font-medium text-slate-300 truncate max-w-[200px]">{data.url}</span>
             </div>
           </div>
-        )}
-        <iframe
-          src={data.url}
-          className="w-full h-full"
-          onLoad={() => setIsLoading(false)}
-          title={data.name}
-        />
-      </div>
-
-      {/* Footer */}
-      <div className="px-4 py-3 bg-gray-50 border-t border-gray-200">
-        <p className="text-xs text-gray-500 mb-3">{data.description}</p>
-        <div className="flex gap-2">
-          <button
-            onClick={() => onAction('back_to_start')}
-            className="flex-1 px-4 py-2 rounded-lg border border-gray-300 text-gray-700 text-sm font-medium
-                       hover:bg-gray-100 transition-colors"
-          >
-            ← Browse more templates
-          </button>
-          <button
-            className="flex-1 px-4 py-2 rounded-lg bg-gradient-to-r from-blue-600 to-purple-600
-                       text-white text-sm font-medium hover:opacity-90 transition-opacity"
-          >
-            📧 Send to my email
-          </button>
+          <div className="flex items-center gap-2">
+            {/* Tour Button */}
+            {hasTour && (
+              <button
+                onClick={startTour}
+                className="p-2 rounded-lg bg-purple-600/80 text-white hover:bg-purple-500
+                           transition-all duration-200 group flex items-center gap-1.5"
+                title="Start guided tour"
+              >
+                <svg
+                  className="w-4 h-4 group-hover:scale-110 transition-transform"
+                  fill="none"
+                  stroke="currentColor"
+                  viewBox="0 0 24 24"
+                >
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z" />
+                </svg>
+                <span className="text-xs font-medium hidden sm:inline">Tour</span>
+              </button>
+            )}
+            {/* Fullscreen Button */}
+            <button
+              onClick={toggleFullscreen}
+              className="p-2 rounded-lg bg-slate-700/50 text-slate-300 hover:bg-slate-600 hover:text-white
+                         transition-all duration-200 group"
+              title="Expand to fullscreen"
+            >
+              <svg
+                className="w-4 h-4 group-hover:scale-110 transition-transform"
+                fill="none"
+                stroke="currentColor"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  strokeWidth={2}
+                  d="M4 8V4m0 0h4M4 4l5 5m11-1V4m0 0h-4m4 0l-5 5M4 16v4m0 0h4m-4 0l5-5m11 5l-5-5m5 5v-4m0 4h-4"
+                />
+              </svg>
+            </button>
+            <a
+              href={data.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="px-3 py-1.5 rounded-lg bg-blue-600 text-white text-xs font-medium
+                         hover:bg-blue-500 transition-colors flex items-center gap-1 shadow-lg shadow-blue-600/25"
+            >
+              <span>Open</span>
+              <svg className="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
+              </svg>
+            </a>
+          </div>
         </div>
-      </div>
-    </motion.div>
+
+        {/* Iframe Container */}
+        <div className="relative h-[400px] bg-gradient-to-br from-gray-50 to-gray-100">
+          {isLoading && (
+            <div className="absolute inset-0 flex items-center justify-center bg-gradient-to-br from-slate-50 to-slate-100">
+              <div className="flex flex-col items-center gap-4">
+                <div className="relative w-14 h-14">
+                  <div className="absolute inset-0 border-4 border-blue-200 rounded-full" />
+                  <div className="absolute inset-0 border-4 border-blue-600 border-t-transparent rounded-full animate-spin" />
+                </div>
+                <div className="text-center">
+                  <p className="text-sm font-medium text-gray-700">Loading demo...</p>
+                  <p className="text-xs text-gray-500 mt-1">{data.name}</p>
+                </div>
+              </div>
+            </div>
+          )}
+          <iframe
+            src={data.url}
+            className="w-full h-full border-0"
+            onLoad={() => setIsLoading(false)}
+            title={data.name}
+            sandbox="allow-scripts allow-same-origin allow-forms allow-popups"
+          />
+
+          {/* Demo Tour Overlay */}
+          <DemoTour
+            demoId={data.id}
+            isActive={showTour}
+            onClose={() => setShowTour(false)}
+          />
+
+          {/* Floating buttons inside iframe area */}
+          <div className="absolute bottom-4 right-4 flex items-center gap-2">
+            {hasTour && !showTour && (
+              <button
+                onClick={startTour}
+                className="px-4 py-2 rounded-xl bg-purple-600/90 backdrop-blur-sm
+                           text-white text-sm font-medium hover:bg-purple-500 transition-all duration-200
+                           flex items-center gap-2 shadow-lg hover:scale-105"
+              >
+                <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z" />
+                </svg>
+                Start Tour
+              </button>
+            )}
+            <button
+              onClick={toggleFullscreen}
+              className="px-4 py-2 rounded-xl bg-black/80 backdrop-blur-sm
+                         text-white text-sm font-medium hover:bg-black transition-all duration-200
+                         flex items-center gap-2 shadow-lg hover:scale-105"
+            >
+              <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 8V4m0 0h4M4 4l5 5m11-1V4m0 0h-4m4 0l-5 5M4 16v4m0 0h4m-4 0l5-5m11 5l-5-5m5 5v-4m0 4h-4" />
+              </svg>
+              Fullscreen
+            </button>
+          </div>
+        </div>
+
+        {/* Footer */}
+        <div className="px-4 py-4 bg-gradient-to-r from-gray-50 to-white border-t border-gray-100">
+          <p className="text-sm text-gray-600 mb-3 line-clamp-2">{data.description}</p>
+          <div className="flex gap-2">
+            <button
+              onClick={() => onAction('back_to_start')}
+              className="flex-1 px-4 py-2.5 rounded-xl border border-gray-200 text-gray-700 text-sm font-medium
+                         hover:bg-gray-50 hover:border-gray-300 transition-all duration-200 flex items-center justify-center gap-2"
+            >
+              <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M10 19l-7-7m0 0l7-7m-7 7h18" />
+              </svg>
+              More templates
+            </button>
+            <button
+              className="flex-1 px-4 py-2.5 rounded-xl bg-gradient-to-r from-blue-600 to-purple-600
+                         text-white text-sm font-medium hover:shadow-lg hover:shadow-purple-500/25
+                         transition-all duration-200 flex items-center justify-center gap-2"
+            >
+              <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+              </svg>
+              Send to email
+            </button>
+          </div>
+        </div>
+      </motion.div>
+
+      {/* Fullscreen Modal */}
+      <AnimatePresence>
+        {isFullscreen && (
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            className="fixed inset-0 z-[9999] bg-black/95 backdrop-blur-sm"
+          >
+            {/* Fullscreen Header */}
+            <div className="absolute top-0 left-0 right-0 flex items-center justify-between px-6 py-4 bg-gradient-to-b from-black/80 to-transparent z-10">
+              <div className="flex items-center gap-4">
+                <div className="flex items-center gap-2 px-4 py-2 rounded-xl bg-white/10 backdrop-blur-sm">
+                  <span className="text-sm text-white/80">🔒</span>
+                  <span className="text-sm font-medium text-white truncate max-w-[400px]">{data.url}</span>
+                </div>
+                <span className="px-3 py-1 rounded-full bg-green-500/20 text-green-400 text-xs font-medium">
+                  Live Demo
+                </span>
+              </div>
+              <div className="flex items-center gap-3">
+                {hasTour && (
+                  <button
+                    onClick={startTour}
+                    className="px-4 py-2 rounded-xl bg-purple-600 text-white text-sm font-medium
+                               hover:bg-purple-500 transition-colors flex items-center gap-2"
+                  >
+                    <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z" />
+                    </svg>
+                    Guided Tour
+                  </button>
+                )}
+                <a
+                  href={data.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="px-4 py-2 rounded-xl bg-blue-600 text-white text-sm font-medium
+                             hover:bg-blue-500 transition-colors flex items-center gap-2"
+                >
+                  Open in new tab
+                  <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
+                  </svg>
+                </a>
+                <button
+                  onClick={toggleFullscreen}
+                  className="p-3 rounded-xl bg-white/10 text-white hover:bg-white/20 transition-all duration-200"
+                  title="Exit fullscreen (ESC)"
+                >
+                  <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
+                  </svg>
+                </button>
+              </div>
+            </div>
+
+            {/* Fullscreen Iframe */}
+            <motion.div
+              initial={{ scale: 0.95, opacity: 0 }}
+              animate={{ scale: 1, opacity: 1 }}
+              exit={{ scale: 0.95, opacity: 0 }}
+              transition={{ duration: 0.2 }}
+              className="absolute inset-4 top-20 rounded-2xl overflow-hidden shadow-2xl bg-white"
+            >
+              <iframe
+                src={data.url}
+                className="w-full h-full border-0"
+                title={data.name}
+                sandbox="allow-scripts allow-same-origin allow-forms allow-popups"
+              />
+
+              {/* Demo Tour Overlay in Fullscreen */}
+              <DemoTour
+                demoId={data.id}
+                isActive={showTour}
+                onClose={() => setShowTour(false)}
+              />
+            </motion.div>
+
+            {/* ESC hint */}
+            <div className="absolute bottom-6 left-1/2 -translate-x-1/2 px-4 py-2 rounded-full bg-white/10 backdrop-blur-sm">
+              <p className="text-sm text-white/60">
+                Press <kbd className="px-2 py-0.5 mx-1 rounded bg-white/20 text-white font-mono text-xs">ESC</kbd> to exit
+              </p>
+            </div>
+          </motion.div>
+        )}
+      </AnimatePresence>
+    </>
   )
 }

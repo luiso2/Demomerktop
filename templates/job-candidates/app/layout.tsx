@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import "./globals.css";
 import { ThemeProvider } from "@/components/theme-provider";
+import { MerktopTour } from "@/components/MerktopTour";
 
 export const metadata: Metadata = {
   title: "Job Candidates - Merktop UI",
@@ -17,6 +18,7 @@ export default function RootLayout({
       <body className="antialiased">
         <ThemeProvider attribute="class" defaultTheme="light" enableSystem={false}>
           {children}
+          <MerktopTour />
         </ThemeProvider>
       </body>
     </html>
