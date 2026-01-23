@@ -275,7 +275,7 @@ app.post('/api/leads', async (req, res) => {
                               </td>
                             </tr>
                           </table>
-                          <p class="footer-text" style="color: rgba(255,255,255,0.5); margin: 0 0 8px 0; font-size: 14px; font-weight: 600;">© 2025 Merktop · Premium Business Templates</p>
+                          <p class="footer-text" style="color: rgba(255,255,255,0.5); margin: 0 0 8px 0; font-size: 14px; font-weight: 600;">© 2026 Merktop · Premium Business Templates</p>
                           <p style="color: rgba(255,255,255,0.4); margin: 0; font-size: 13px;">Move Beyond "Update" — Dominate Your Industry</p>
                         </td>
                       </tr>
