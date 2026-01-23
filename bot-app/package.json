@@ -12,6 +12,7 @@
     "@modelcontextprotocol/sdk": "1.25.2",
     "driver.js": "^1.4.0",
     "framer-motion": "^12.28.1",
+    "hono": "^4.11.5",
     "mcp-handler": "^1.0.7",
     "next": "16.1.4",
     "react": "19.2.3",
