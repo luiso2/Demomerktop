@@ -5,12 +5,12 @@ export const api = {
   baseUrl: API_URL,
 
   // Save lead and send email
-  async saveLead(email: string, templateId: string, templateName: string): Promise<{ success: boolean; id?: number; emailSent?: boolean }> {
+  async saveLead(email: string, templateId: string, templateName: string, templateUrl?: string, templateDescription?: string): Promise<{ success: boolean; id?: number; emailSent?: boolean }> {
     try {
       const response = await fetch(`${API_URL}/api/leads`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ email, templateId, templateName })
+        body: JSON.stringify({ email, templateId, templateName, templateUrl, templateDescription })
       })
 
       if (!response.ok) {

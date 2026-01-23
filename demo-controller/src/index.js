@@ -46,7 +46,7 @@ const sessions = new Map()
 
 // Save lead and send email
 app.post('/api/leads', async (req, res) => {
-  const { email, templateId, templateName } = req.body
+  const { email, templateId, templateName, templateUrl, templateDescription } = req.body
 
   if (!email) {
     return res.status(400).json({ error: 'Email is required' })
@@ -55,19 +55,25 @@ app.post('/api/leads', async (req, res) => {
   try {
     const template = getTemplate(templateId)
 
+    // Use template from DB or create from request data
+    const finalName = template?.name || templateName || 'Demo'
+    const finalUrl = template?.url || templateUrl
+    const finalDescription = template?.description || templateDescription || 'A powerful business template for your needs.'
+    const finalFeatures = template?.features || []
+
     // Save to database
     const stmt = db.prepare('INSERT INTO leads (email, template_id, template_name, industry) VALUES (?, ?, ?, ?)')
-    const result = stmt.run(email, templateId || null, templateName || template?.name || null, template?.industry || null)
+    const result = stmt.run(email, templateId || null, finalName, template?.industry || null)
 
-    console.log(`Lead saved: ${email} for ${templateName || template?.name || 'unknown'} (ID: ${result.lastInsertRowid})`)
+    console.log(`Lead saved: ${email} for ${finalName} (ID: ${result.lastInsertRowid})`)
 
-    // Send email if Resend is configured
-    if (resend && template) {
+    // Send email if Resend is configured and we have a URL
+    if (resend && finalUrl) {
       try {
         await resend.emails.send({
           from: 'Merktop UI <onboarding@resend.dev>',
           to: email,
-          subject: `Your access to ${template.name} - Merktop UI`,
+          subject: `Your access to ${finalName} - Merktop UI`,
           html: `
             <!DOCTYPE html>
             <html>
@@ -95,14 +101,14 @@ app.post('/api/leads', async (req, res) => {
                   <p>Thank you for your interest in our templates. Here's your access to the demo you requested:</p>
 
                   <div class="template-card">
-                    <h3 style="margin-top:0;">${template.name}</h3>
-                    <p style="color:#6b7280;">${template.description}</p>
+                    <h3 style="margin-top:0;">${finalName}</h3>
+                    <p style="color:#6b7280;">${finalDescription}</p>
                     <div class="features">
-                      ${template.features?.map(f => `<span class="feature">${f}</span>`).join('') || ''}
+                      ${finalFeatures.map(f => `<span class="feature">${f}</span>`).join('') || ''}
                     </div>
                   </div>
 
-                  <a href="${template.url}" class="btn">View Demo Now →</a>
+                  <a href="${finalUrl}" class="btn">View Demo Now →</a>
 
                   <p style="margin-top: 30px; color: #6b7280;">
                     Have questions? Reply to this email and we'll help you out.
@@ -116,16 +122,18 @@ app.post('/api/leads', async (req, res) => {
             </html>
           `
         })
-        console.log(`Email sent to ${email}`)
+        console.log(`Email sent to ${email} for ${finalName}`)
       } catch (emailError) {
         console.error('Failed to send email:', emailError.message)
       }
+    } else if (resend && !finalUrl) {
+      console.log(`No URL provided for ${finalName}, skipping email`)
     }
 
     res.json({
       success: true,
       id: result.lastInsertRowid,
-      emailSent: !!resend
+      emailSent: !!(resend && finalUrl)
     })
 
   } catch (error) {

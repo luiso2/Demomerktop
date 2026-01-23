@@ -75,7 +75,7 @@ export function DemoPreview({ data, onAction }: Props) {
     setEmailError('')
 
     try {
-      const result = await api.saveLead(email, data.id, data.name)
+      const result = await api.saveLead(email, data.id, data.name, data.url, data.description)
 
       if (result.success) {
         setEmailSent(true)
