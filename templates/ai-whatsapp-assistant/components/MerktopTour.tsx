@@ -94,9 +94,8 @@ export function MerktopTour() {
       const { type, steps, demoId } = event.data
 
       if (type === 'merktop-start-tour' && Array.isArray(steps)) {
-        // Dynamically import driver.js
+        // Dynamically import driver.js (CSS is loaded via CDN link)
         const { driver } = await import('driver.js')
-        await import('driver.js/dist/driver.css')
 
         if (tourDriver) {
           tourDriver.destroy()

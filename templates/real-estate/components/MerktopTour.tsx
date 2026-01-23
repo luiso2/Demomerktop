@@ -59,7 +59,7 @@ export function MerktopTour() {
 
       if (type === 'merktop-start-tour' && Array.isArray(steps)) {
         const { driver } = await import('driver.js')
-        await import('driver.js/dist/driver.css')
+        // CSS is loaded via CDN link
         if (tourDriver) tourDriver.destroy()
 
         tourDriver = driver({

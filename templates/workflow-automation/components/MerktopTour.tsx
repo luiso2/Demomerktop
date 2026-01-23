@@ -31,7 +31,7 @@ export function MerktopTour() {
       const { type, steps, demoId } = event.data
       if (type === 'merktop-start-tour' && Array.isArray(steps)) {
         const { driver } = await import('driver.js')
-        await import('driver.js/dist/driver.css')
+        // CSS is loaded via CDN link
         if (tourDriver) tourDriver.destroy()
         tourDriver = driver({
           showProgress: true, animate: true, allowClose: true, overlayOpacity: 0.75, stagePadding: 10, stageRadius: 10,
