@@ -8,7 +8,6 @@ import { WidgetPills } from './WidgetPills'
 import { WidgetGrid } from './WidgetGrid'
 import { DemoPreview } from './DemoPreview'
 import { EmailCapture } from './EmailCapture'
-import { ProductTour, ProductTourStyles } from './ProductTour'
 import { templates, getTemplatesByIndustry, getAllIndustries } from '@/lib/templates'
 
 type Message = {
@@ -325,10 +324,6 @@ export function ChatBot() {
       >
         <div className="absolute inset-0 bg-black/20" />
       </div>
-
-      {/* Product Tour */}
-      <ProductTour />
-      <ProductTourStyles />
 
       {/* Header - Mobile optimized */}
       <header data-tour="chat-header" className="relative z-10 flex items-center justify-between px-3 sm:px-6 py-3 sm:py-4">
