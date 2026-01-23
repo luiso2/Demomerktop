@@ -379,7 +379,6 @@ export function ChatBot() {
                     )}
                     {message.widget.type === 'email' && message.widget && (
                       <EmailCapture
-                        templateId={message.widget.data.id}
                         templateName={message.widget.data.name}
                         onSubmit={(email) => handleWidgetAction('email_submitted', { email, template: message.widget!.data })}
                         onSkip={() => handleWidgetAction('email_skipped', message.widget!.data)}
