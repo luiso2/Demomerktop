@@ -25,7 +25,7 @@ export function WidgetCards({ data, onAction }: Props) {
   }
 
   return (
-    <div className="grid grid-cols-2 md:grid-cols-3 gap-3">
+    <div className="grid grid-cols-2 sm:grid-cols-2 md:grid-cols-3 gap-2 sm:gap-3">
       {data.map((industry, index) => (
         <motion.button
           key={industry.id || index}
@@ -33,18 +33,18 @@ export function WidgetCards({ data, onAction }: Props) {
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: index * 0.05 }}
           onClick={() => handleClick(industry)}
-          className="flex flex-col items-center p-4 rounded-xl bg-white/90 backdrop-blur-sm
+          className="flex flex-col items-center p-3 sm:p-4 rounded-lg sm:rounded-xl bg-white/90 backdrop-blur-sm
                      border border-gray-200 shadow-sm
                      hover:bg-blue-50 hover:border-blue-300 hover:shadow-md
-                     transition-all duration-200 group"
+                     active:scale-95 transition-all duration-200 group"
         >
-          <span className="text-2xl mb-2 group-hover:scale-110 transition-transform">
+          <span className="text-xl sm:text-2xl mb-1.5 sm:mb-2 group-hover:scale-110 transition-transform">
             {industry.icon || '📁'}
           </span>
-          <span className="text-sm font-medium text-gray-800 text-center">
+          <span className="text-xs sm:text-sm font-medium text-gray-800 text-center leading-tight">
             {industry.name || 'Unknown'}
           </span>
-          <span className="text-xs text-gray-500 mt-1">
+          <span className="text-[10px] sm:text-xs text-gray-500 mt-0.5 sm:mt-1">
             {industry.count || 0} template{industry.count !== 1 ? 's' : ''}
           </span>
         </motion.button>

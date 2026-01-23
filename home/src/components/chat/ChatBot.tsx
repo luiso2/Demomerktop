@@ -317,41 +317,41 @@ export function ChatBot() {
   }
 
   return (
-    <div className="fixed inset-0 flex flex-col">
-      {/* Background with blur */}
-      <div className="absolute inset-0 bg-gradient-to-br from-blue-50 via-white to-purple-50">
-        <div className="absolute inset-0 backdrop-blur-3xl" />
-        <div className="absolute top-20 left-20 w-72 h-72 bg-blue-200 rounded-full mix-blend-multiply filter blur-3xl opacity-30 animate-pulse" />
-        <div className="absolute bottom-20 right-20 w-72 h-72 bg-purple-200 rounded-full mix-blend-multiply filter blur-3xl opacity-30 animate-pulse" />
-        <div className="absolute top-1/2 left-1/2 w-72 h-72 bg-pink-200 rounded-full mix-blend-multiply filter blur-3xl opacity-20 animate-pulse" />
+    <div className="fixed inset-0 flex flex-col safe-area-inset-top safe-area-inset-bottom">
+      {/* Background Image */}
+      <div
+        className="absolute inset-0 bg-cover bg-center bg-no-repeat"
+        style={{ backgroundImage: 'url(/background.png)' }}
+      >
+        <div className="absolute inset-0 bg-black/20" />
       </div>
 
       {/* Product Tour */}
       <ProductTour />
       <ProductTourStyles />
 
-      {/* Header */}
-      <header data-tour="chat-header" className="relative z-10 flex items-center justify-between px-6 py-4">
-        <a href="https://merktop.com" target="_blank" rel="noopener noreferrer" className="flex items-center gap-3 hover:opacity-80 transition-opacity">
+      {/* Header - Mobile optimized */}
+      <header data-tour="chat-header" className="relative z-10 flex items-center justify-between px-3 sm:px-6 py-3 sm:py-4">
+        <a href="https://merktop.com" target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 sm:gap-3 hover:opacity-80 transition-opacity">
           <img
             src="/logo.png"
             alt="Merktop"
-            className="h-10 w-10 rounded-xl shadow-lg object-contain"
+            className="h-8 w-8 sm:h-10 sm:w-10 rounded-xl shadow-lg object-contain"
           />
           <div>
-            <h1 className="text-lg font-semibold text-gray-900">Merktop</h1>
-            <p className="text-xs text-gray-500">AI Template Assistant</p>
+            <h1 className="text-base sm:text-lg font-semibold text-white">Merktop</h1>
+            <p className="text-[10px] sm:text-xs text-white/70">AI Template Assistant</p>
           </div>
         </a>
-        <div className="flex items-center gap-2">
+        <div className="flex items-center gap-1.5 sm:gap-2">
           <span className="flex h-2 w-2 rounded-full bg-green-400 animate-pulse" />
-          <span className="text-sm text-gray-600">Online</span>
+          <span className="text-xs sm:text-sm text-white">Online</span>
         </div>
       </header>
 
-      {/* Chat Messages */}
-      <main data-tour="chat-messages" className="relative z-10 flex-1 overflow-y-auto px-4 pb-4">
-        <div className="mx-auto max-w-3xl space-y-4 py-4">
+      {/* Chat Messages - Mobile optimized */}
+      <main data-tour="chat-messages" className="relative z-10 flex-1 overflow-y-auto px-2 sm:px-4 pb-4 hide-scrollbar">
+        <div className="mx-auto max-w-3xl space-y-3 sm:space-y-4 py-2 sm:py-4">
           <AnimatePresence>
             {messages.map((message) => (
               <motion.div
@@ -368,7 +368,7 @@ export function ChatBot() {
                     initial={{ opacity: 0, scale: 0.95 }}
                     animate={{ opacity: 1, scale: 1 }}
                     transition={{ delay: 0.2 }}
-                    className="mt-3 ml-12"
+                    className="mt-2 sm:mt-3 ml-0 sm:ml-12"
                   >
                     {message.widget.type === 'cards' && (
                       <WidgetCards data={message.widget.data} onAction={handleWidgetAction} />
@@ -384,6 +384,7 @@ export function ChatBot() {
                     )}
                     {message.widget.type === 'email' && message.widget && (
                       <EmailCapture
+                        templateId={message.widget.data.id}
                         templateName={message.widget.data.name}
                         onSubmit={(email) => handleWidgetAction('email_submitted', { email, template: message.widget!.data })}
                         onSkip={() => handleWidgetAction('email_skipped', message.widget!.data)}
@@ -399,7 +400,7 @@ export function ChatBot() {
             <motion.div
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
-              className="flex items-center gap-2 ml-12"
+              className="flex items-center gap-2 ml-0 sm:ml-12"
             >
               <div className="flex gap-1">
                 <span className="w-2 h-2 bg-gray-400 rounded-full animate-bounce" style={{ animationDelay: '0ms' }} />
@@ -414,20 +415,20 @@ export function ChatBot() {
         </div>
       </main>
 
-      {/* Footer */}
-      <footer className="relative z-10 border-t border-gray-200/50 bg-white/50 backdrop-blur-xl px-6 py-4">
+      {/* Footer - Mobile optimized */}
+      <footer className="relative z-10 border-t border-gray-200/50 bg-white/50 backdrop-blur-xl px-3 sm:px-6 py-3 sm:py-4">
         <div className="mx-auto max-w-3xl flex items-center justify-between">
           <a
             href="https://merktop.com"
             target="_blank"
             rel="noopener noreferrer"
-            className="text-xs text-gray-500 hover:text-blue-600 transition-colors"
+            className="text-[10px] sm:text-xs text-black hover:text-gray-700 transition-colors"
           >
-            Powered by <span className="font-medium">Merktop</span>
+            Powered by <span className="font-semibold">Merktop</span>
           </a>
           <button
             onClick={() => handleWidgetAction('back_to_start')}
-            className="text-xs text-blue-600 hover:text-blue-700 font-medium"
+            className="text-[10px] sm:text-xs text-blue-600 hover:text-blue-700 font-medium px-2 py-1"
           >
             ↩ Back to start
           </button>
