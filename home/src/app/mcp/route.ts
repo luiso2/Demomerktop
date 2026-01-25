@@ -128,7 +128,8 @@ const handler = createMcpHandler(async (server) => {
         query: z.string(),
       } as any,
     },
-    async ({ query }: { query: string }) => {
+    async (params: any) => {
+      const query = params.query as string;
       console.log("[MCP Tool] find_template called with query:", query);
       const queryLower = query.toLowerCase();
       const matches: Array<{ template: typeof templatesCatalog.templates[0], score: number }> = [];
@@ -208,7 +209,8 @@ const handler = createMcpHandler(async (server) => {
         templateId: z.string(),
       } as any,
     },
-    async ({ templateId }: { templateId: string }) => {
+    async (params: any) => {
+      const templateId = params.templateId as string;
       const template = templatesCatalog.templates.find(t => t.id === templateId);
 
       if (!template) {
@@ -244,7 +246,8 @@ const handler = createMcpHandler(async (server) => {
         industry: z.string().optional(),
       } as any,
     },
-    async ({ industry }: { industry?: string }) => {
+    async (params: any) => {
+      const industry = params.industry as string | undefined;
       let templates = templatesCatalog.templates;
 
       if (industry) {
@@ -289,7 +292,8 @@ const handler = createMcpHandler(async (server) => {
         "openai/resultCanProduceWidget": true,
       },
     },
-    async ({ templateId }: { templateId: string }) => {
+    async (params: any) => {
+      const templateId = params.templateId as string;
       const template = templatesCatalog.templates.find(t => t.id === templateId);
 
       if (!template) {
