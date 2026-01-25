@@ -1,12 +1,12 @@
 // Dynamic baseURL configuration
 const baseURL =
   process.env.NODE_ENV == "development"
-    ? "http://localhost:3000"
+    ? "http://localhost:3001"
     : process.env.RAILWAY_PUBLIC_DOMAIN
     ? `https://${process.env.RAILWAY_PUBLIC_DOMAIN}`
     : process.env.VERCEL_ENV === "production"
-    ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL || "localhost:3000"}`
-    : `https://${process.env.VERCEL_BRANCH_URL || process.env.VERCEL_URL || "localhost:3000"}`;
+    ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL || "localhost:8080"}`
+    : `https://${process.env.VERCEL_BRANCH_URL || process.env.VERCEL_URL || "localhost:8080"}`;
 import nextMDX from '@next/mdx'
 import { recmaPlugins } from './mdx/recma.mjs'
 import { rehypePlugins } from './mdx/rehype.mjs'
@@ -25,12 +25,9 @@ const withMDX = nextMDX({
 const nextConfig = {
   pageExtensions: ['js', 'jsx', 'ts', 'tsx', 'mdx'],
   trailingSlash: false,
-  experimental: {
-    serverComponentsExternalPackages: ["mcp-handler"],
-  },
+  serverExternalPackages: ["mcp-handler"],
   // Critical for ChatGPT iframe: ensure /_next assets load from app origin
-  // Only use assetPrefix in production to avoid issues in development
-  assetPrefix: process.env.NODE_ENV === 'production' ? baseURL : undefined,
+  assetPrefix: baseURL,
   webpack: (config, { isServer }) => {
     // Ignorer le dossier registry-files lors du build
     config.watchOptions = {
