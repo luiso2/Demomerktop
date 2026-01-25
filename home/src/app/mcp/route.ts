@@ -37,11 +37,17 @@ function widgetMeta(widget: ContentWidget) {
 const widgetCSP = "default-src 'self' 'unsafe-inline' 'unsafe-eval' data: blob: https:; img-src 'self' data: https: blob:; font-src 'self' data: https:; connect-src 'self' https:; frame-ancestors 'self' https://chatgpt.com https://*.chatgpt.com;";
 
 const handler = createMcpHandler(async (server) => {
+  console.log("[MCP Server] Initializing handler...");
+  console.log("[MCP Server] baseURL:", baseURL);
+
   let html = "<html><body><h1>Merktop UI - Business Templates</h1></body></html>";
   try {
+    console.log("[MCP Server] Attempting to fetch homepage HTML from:", `${baseURL}/`);
     html = await getAppsSdkCompatibleHtml(baseURL, "/");
+    console.log("[MCP Server] Homepage HTML fetched successfully, length:", html.length);
   } catch (error) {
-    console.error("Failed to fetch homepage HTML:", error);
+    console.error("[MCP Server] Failed to fetch homepage HTML:", error);
+    console.error("[MCP Server] Error details:", error instanceof Error ? error.message : String(error));
     // Use fallback HTML if homepage fetch fails
   }
 
@@ -95,6 +101,7 @@ const handler = createMcpHandler(async (server) => {
       _meta: widgetMeta(contentWidget),
     },
     async () => {
+      console.log("[MCP Tool] show_merktop_home called");
       return {
         content: [
           {
@@ -122,6 +129,7 @@ const handler = createMcpHandler(async (server) => {
       },
     },
     async ({ query }) => {
+      console.log("[MCP Tool] find_template called with query:", query);
       const queryLower = query.toLowerCase();
       const matches: Array<{ template: typeof templatesCatalog.templates[0], score: number }> = [];
 
@@ -372,5 +380,60 @@ const handler = createMcpHandler(async (server) => {
   );
 });
 
-export const GET = handler;
-export const POST = handler;
+// Wrapper to log incoming requests
+async function loggingWrapper(request: Request, handlerFn: typeof handler) {
+  const timestamp = new Date().toISOString();
+  console.log("\n========================================");
+  console.log(`[MCP Request] ${timestamp}`);
+  console.log(`[MCP Request] Method:`, request.method);
+  console.log(`[MCP Request] URL:`, request.url);
+  console.log(`[MCP Request] Headers:`, Object.fromEntries(request.headers.entries()));
+
+  try {
+    // Clone request to read body without consuming it
+    const clonedRequest = request.clone();
+    const body = await clonedRequest.text();
+    console.log(`[MCP Request] Body:`, body);
+
+    // Parse JSON-RPC if possible
+    try {
+      const jsonRpc = JSON.parse(body);
+      console.log(`[MCP Request] JSON-RPC Method:`, jsonRpc.method);
+      console.log(`[MCP Request] JSON-RPC ID:`, jsonRpc.id);
+      console.log(`[MCP Request] JSON-RPC Params:`, JSON.stringify(jsonRpc.params, null, 2));
+    } catch (e) {
+      console.log(`[MCP Request] Could not parse as JSON-RPC`);
+    }
+  } catch (e) {
+    console.error(`[MCP Request] Error reading request body:`, e);
+  }
+
+  console.log("========================================\n");
+
+  try {
+    const response = await handlerFn(request);
+
+    console.log("\n========================================");
+    console.log(`[MCP Response] ${timestamp}`);
+    console.log(`[MCP Response] Status:`, response.status);
+    console.log(`[MCP Response] Headers:`, Object.fromEntries(response.headers.entries()));
+
+    // Clone response to read body without consuming it
+    const clonedResponse = response.clone();
+    const responseBody = await clonedResponse.text();
+    console.log(`[MCP Response] Body (first 1000 chars):`, responseBody.substring(0, 1000));
+    console.log("========================================\n");
+
+    return response;
+  } catch (error) {
+    console.error("\n========================================");
+    console.error(`[MCP Error] ${timestamp}`);
+    console.error(`[MCP Error]`, error);
+    console.error(`[MCP Error] Stack:`, error instanceof Error ? error.stack : 'No stack trace');
+    console.error("========================================\n");
+    throw error;
+  }
+}
+
+export const GET = (request: Request) => loggingWrapper(request, handler);
+export const POST = (request: Request) => loggingWrapper(request, handler);
