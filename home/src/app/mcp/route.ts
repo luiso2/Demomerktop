@@ -37,7 +37,13 @@ function widgetMeta(widget: ContentWidget) {
 const widgetCSP = "default-src 'self' 'unsafe-inline' 'unsafe-eval' data: blob: https:; img-src 'self' data: https: blob:; font-src 'self' data: https:; connect-src 'self' https:; frame-ancestors 'self' https://chatgpt.com https://*.chatgpt.com;";
 
 const handler = createMcpHandler(async (server) => {
-  const html = await getAppsSdkCompatibleHtml(baseURL, "/");
+  let html = "<html><body><h1>Merktop UI - Business Templates</h1></body></html>";
+  try {
+    html = await getAppsSdkCompatibleHtml(baseURL, "/");
+  } catch (error) {
+    console.error("Failed to fetch homepage HTML:", error);
+    // Use fallback HTML if homepage fetch fails
+  }
 
   const contentWidget: ContentWidget = {
     id: "show_merktop_home",

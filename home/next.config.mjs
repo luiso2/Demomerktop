@@ -29,7 +29,8 @@ const nextConfig = {
     serverComponentsExternalPackages: ["mcp-handler"],
   },
   // Critical for ChatGPT iframe: ensure /_next assets load from app origin
-  assetPrefix: baseURL,
+  // Only use assetPrefix in production to avoid issues in development
+  assetPrefix: process.env.NODE_ENV === 'production' ? baseURL : undefined,
   webpack: (config, { isServer }) => {
     // Ignorer le dossier registry-files lors du build
     config.watchOptions = {
