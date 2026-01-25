@@ -1,5 +1,6 @@
 import { baseURL } from "@/baseUrl";
 import { createMcpHandler } from "mcp-handler";
+import { z } from "zod";
 import templatesCatalog from "@/templates-catalog.json";
 
 // Force dynamic rendering for this API route
@@ -124,14 +125,7 @@ const handler = createMcpHandler(async (server) => {
       title: "Find Business Template",
       description: "Search for the best matching business template based on industry, keywords, or business description. Supports English and Spanish.",
       inputSchema: {
-        type: "object",
-        properties: {
-          query: {
-            type: "string",
-            description: "Business description, industry, or keywords to search for (e.g., 'real estate', 'CRM for sales', 'tienda online')"
-          }
-        },
-        required: ["query"]
+        query: z.string(),
       },
     },
     async ({ query }) => {
@@ -211,14 +205,7 @@ const handler = createMcpHandler(async (server) => {
       title: "Get Template Details",
       description: "Get detailed information about a specific business template by ID",
       inputSchema: {
-        type: "object",
-        properties: {
-          templateId: {
-            type: "string",
-            description: "Template ID (e.g., 'real-estate', 'crm-sales')"
-          }
-        },
-        required: ["templateId"]
+        templateId: z.string(),
       },
     },
     async ({ templateId }) => {
@@ -254,13 +241,7 @@ const handler = createMcpHandler(async (server) => {
       title: "List All Templates",
       description: "Get a list of all available business templates with their categories",
       inputSchema: {
-        type: "object",
-        properties: {
-          industry: {
-            type: "string",
-            description: "Optional: Filter by industry/category"
-          }
-        }
+        industry: z.string().optional(),
       },
     },
     async ({ industry }) => {
@@ -301,14 +282,7 @@ const handler = createMcpHandler(async (server) => {
       title: "Open Template Demo",
       description: "Open a live demo of a specific template in a widget",
       inputSchema: {
-        type: "object",
-        properties: {
-          templateId: {
-            type: "string",
-            description: "Template ID to open (e.g., 'real-estate', 'crm-sales')"
-          }
-        },
-        required: ["templateId"]
+        templateId: z.string(),
       },
       _meta: {
         "openai/widgetAccessible": true,
