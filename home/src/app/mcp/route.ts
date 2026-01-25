@@ -126,9 +126,9 @@ const handler = createMcpHandler(async (server) => {
       description: "Search for the best matching business template based on industry, keywords, or business description. Supports English and Spanish.",
       inputSchema: {
         query: z.string(),
-      },
+      } as any,
     },
-    async ({ query }) => {
+    async ({ query }: { query: string }) => {
       console.log("[MCP Tool] find_template called with query:", query);
       const queryLower = query.toLowerCase();
       const matches: Array<{ template: typeof templatesCatalog.templates[0], score: number }> = [];
@@ -206,9 +206,9 @@ const handler = createMcpHandler(async (server) => {
       description: "Get detailed information about a specific business template by ID",
       inputSchema: {
         templateId: z.string(),
-      },
+      } as any,
     },
-    async ({ templateId }) => {
+    async ({ templateId }: { templateId: string }) => {
       const template = templatesCatalog.templates.find(t => t.id === templateId);
 
       if (!template) {
@@ -242,9 +242,9 @@ const handler = createMcpHandler(async (server) => {
       description: "Get a list of all available business templates with their categories",
       inputSchema: {
         industry: z.string().optional(),
-      },
+      } as any,
     },
-    async ({ industry }) => {
+    async ({ industry }: { industry?: string }) => {
       let templates = templatesCatalog.templates;
 
       if (industry) {
@@ -283,13 +283,13 @@ const handler = createMcpHandler(async (server) => {
       description: "Open a live demo of a specific template in a widget",
       inputSchema: {
         templateId: z.string(),
-      },
+      } as any,
       _meta: {
         "openai/widgetAccessible": true,
         "openai/resultCanProduceWidget": true,
       },
     },
-    async ({ templateId }) => {
+    async ({ templateId }: { templateId: string }) => {
       const template = templatesCatalog.templates.find(t => t.id === templateId);
 
       if (!template) {
