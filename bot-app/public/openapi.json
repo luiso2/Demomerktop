@@ -3,11 +3,11 @@
   "info": {
     "title": "Merktop Demo Templates API",
     "description": "API to browse, search, and share Merktop interactive demo templates across 14+ industries. Use this API to help users find the perfect website or dashboard template for their business.",
-    "version": "1.0.0"
+    "version": "2.0.0"
   },
   "servers": [
     {
-      "url": "https://bot.merktop.com",
+      "url": "https://demo-controller-production.up.railway.app",
       "description": "Production"
     }
   ],
@@ -16,20 +16,15 @@
       "get": {
         "operationId": "listIndustries",
         "summary": "List all industries",
-        "description": "Returns all 14 industry categories with icons, descriptions, and template counts.",
+        "description": "Returns all 14 industry categories with icons, colors, and template counts.",
         "responses": {
           "200": {
-            "description": "List of industries",
+            "description": "Array of industries",
             "content": {
               "application/json": {
                 "schema": {
-                  "type": "object",
-                  "properties": {
-                    "industries": {
-                      "type": "array",
-                      "items": { "$ref": "#/components/schemas/Industry" }
-                    }
-                  }
+                  "type": "array",
+                  "items": { "$ref": "#/components/schemas/Industry" }
                 }
               }
             }
@@ -37,44 +32,29 @@
         }
       }
     },
-    "/api/industries/{id}/templates": {
+    "/api/templates/industry/{industryId}": {
       "get": {
         "operationId": "getTemplatesByIndustry",
         "summary": "Get templates for an industry",
-        "description": "Returns all templates belonging to a specific industry. Use the industry id from the /api/industries endpoint.",
+        "description": "Returns all templates belonging to a specific industry.",
         "parameters": [
           {
-            "name": "id",
+            "name": "industryId",
             "in": "path",
             "required": true,
-            "description": "Industry ID (e.g. 'ai', 'beauty', 'ecommerce', 'fitness', 'health', 'home services', 'legal', 'finance', 'automotive', 'real estate', 'creative', 'tech', 'entertainment', 'saas')",
+            "description": "Industry ID (e.g. 'ai', 'beauty', 'ecommerce', 'fitness', 'health', 'home-services', 'legal', 'finance', 'automotive', 'real-estate', 'creative', 'tech', 'entertainment', 'saas')",
             "schema": { "type": "string" }
           }
         ],
         "responses": {
           "200": {
-            "description": "Templates for the industry",
+            "description": "Array of templates for the industry",
             "content": {
               "application/json": {
                 "schema": {
-                  "type": "object",
-                  "properties": {
-                    "industry": { "$ref": "#/components/schemas/IndustryInfo" },
-                    "templates": {
-                      "type": "array",
-                      "items": { "$ref": "#/components/schemas/Template" }
-                    },
-                    "count": { "type": "integer" }
-                  }
+                  "type": "array",
+                  "items": { "$ref": "#/components/schemas/Template" }
                 }
-              }
-            }
-          },
-          "404": {
-            "description": "Industry not found",
-            "content": {
-              "application/json": {
-                "schema": { "$ref": "#/components/schemas/Error" }
               }
             }
           }
@@ -85,21 +65,31 @@
       "get": {
         "operationId": "listAllTemplates",
         "summary": "List all templates",
-        "description": "Returns the full catalog of all available demo templates.",
+        "description": "Returns the full catalog of all available demo templates. Supports optional limit and industry query parameters.",
+        "parameters": [
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "description": "Maximum number of templates to return (default 100)",
+            "schema": { "type": "integer", "default": 100 }
+          },
+          {
+            "name": "industry",
+            "in": "query",
+            "required": false,
+            "description": "Filter by industry ID",
+            "schema": { "type": "string" }
+          }
+        ],
         "responses": {
           "200": {
-            "description": "All templates",
+            "description": "Array of templates",
             "content": {
               "application/json": {
                 "schema": {
-                  "type": "object",
-                  "properties": {
-                    "templates": {
-                      "type": "array",
-                      "items": { "$ref": "#/components/schemas/Template" }
-                    },
-                    "count": { "type": "integer" }
-                  }
+                  "type": "array",
+                  "items": { "$ref": "#/components/schemas/Template" }
                 }
               }
             }
@@ -111,40 +101,25 @@
       "get": {
         "operationId": "searchTemplates",
         "summary": "Search templates",
-        "description": "Search templates by name, description, or industry keywords.",
+        "description": "Search templates by name, description, or feature keywords. Returns top 20 if no query provided.",
         "parameters": [
           {
             "name": "q",
             "in": "query",
             "required": true,
-            "description": "Search query (e.g. 'restaurant', 'fitness', 'AI chat', 'legal')",
+            "description": "Search query (e.g. 'restaurant', 'fitness', 'AI chat', 'legal', 'spa')",
             "schema": { "type": "string" }
           }
         ],
         "responses": {
           "200": {
-            "description": "Search results",
+            "description": "Array of matching templates",
             "content": {
               "application/json": {
                 "schema": {
-                  "type": "object",
-                  "properties": {
-                    "query": { "type": "string" },
-                    "templates": {
-                      "type": "array",
-                      "items": { "$ref": "#/components/schemas/Template" }
-                    },
-                    "count": { "type": "integer" }
-                  }
+                  "type": "array",
+                  "items": { "$ref": "#/components/schemas/Template" }
                 }
-              }
-            }
-          },
-          "400": {
-            "description": "Missing query parameter",
-            "content": {
-              "application/json": {
-                "schema": { "$ref": "#/components/schemas/Error" }
               }
             }
           }
@@ -155,13 +130,13 @@
       "get": {
         "operationId": "getTemplate",
         "summary": "Get a specific template",
-        "description": "Returns full details of a single template including the demo link URL.",
+        "description": "Returns full details of a single template including the live demo URL.",
         "parameters": [
           {
             "name": "id",
             "in": "path",
             "required": true,
-            "description": "Template ID (e.g. 'pharmacy', 'gym', 'lawyer', 'coffee')",
+            "description": "Template ID (e.g. 'pharmacy', 'gym', 'lawyer', 'coffee', 'spa')",
             "schema": { "type": "string" }
           }
         ],
@@ -170,7 +145,7 @@
             "description": "Template details",
             "content": {
               "application/json": {
-                "schema": { "$ref": "#/components/schemas/TemplateDetail" }
+                "schema": { "$ref": "#/components/schemas/Template" }
               }
             }
           },
@@ -192,17 +167,12 @@
         "description": "Returns the 4 high-level sectors (Technology, Services, Commerce, Creative) with their sub-industries and template counts.",
         "responses": {
           "200": {
-            "description": "List of sectors",
+            "description": "Array of sectors",
             "content": {
               "application/json": {
                 "schema": {
-                  "type": "object",
-                  "properties": {
-                    "sectors": {
-                      "type": "array",
-                      "items": { "$ref": "#/components/schemas/Sector" }
-                    }
-                  }
+                  "type": "array",
+                  "items": { "$ref": "#/components/schemas/Sector" }
                 }
               }
             }
@@ -214,7 +184,7 @@
       "post": {
         "operationId": "sendDemoEmail",
         "summary": "Send demo link by email",
-        "description": "Sends an email with the demo link for a specific template. Requires the recipient email and template ID.",
+        "description": "Sends a styled email with the demo link for a specific template. Requires the recipient email and template ID.",
         "requestBody": {
           "required": true,
           "content": {
@@ -230,7 +200,7 @@
                   },
                   "template_id": {
                     "type": "string",
-                    "description": "Template ID to send (e.g. 'pharmacy', 'gym')"
+                    "description": "Template ID to send (e.g. 'pharmacy', 'gym', 'spa')"
                   }
                 }
               }
@@ -285,20 +255,11 @@
       "Industry": {
         "type": "object",
         "properties": {
-          "id": { "type": "string", "description": "Industry identifier" },
-          "name": { "type": "string", "description": "Display name" },
+          "id": { "type": "string", "description": "Industry identifier (e.g. 'ai', 'beauty')" },
+          "name": { "type": "string", "description": "Display name (e.g. 'AI & Chatbots')" },
           "icon": { "type": "string", "description": "Emoji icon" },
-          "description": { "type": "string", "description": "Short description" },
-          "count": { "type": "integer", "description": "Number of templates" }
-        }
-      },
-      "IndustryInfo": {
-        "type": "object",
-        "properties": {
-          "id": { "type": "string" },
-          "name": { "type": "string" },
-          "icon": { "type": "string" },
-          "description": { "type": "string" }
+          "color": { "type": "string", "description": "Brand color hex code" },
+          "count": { "type": "integer", "description": "Number of templates in this industry" }
         }
       },
       "Template": {
@@ -306,27 +267,15 @@
         "properties": {
           "id": { "type": "string", "description": "Template identifier" },
           "name": { "type": "string", "description": "Template display name" },
+          "industry": { "type": "string", "description": "Industry ID this template belongs to" },
           "description": { "type": "string", "description": "What this template does" },
-          "url": { "type": "string", "format": "uri", "description": "Live demo URL" },
-          "industries": {
+          "url": { "type": "string", "format": "uri", "description": "Live demo URL - share this with the user" },
+          "features": {
             "type": "array",
             "items": { "type": "string" },
-            "description": "Industry tags"
-          }
-        }
-      },
-      "TemplateDetail": {
-        "type": "object",
-        "properties": {
-          "id": { "type": "string" },
-          "name": { "type": "string" },
-          "description": { "type": "string" },
-          "url": { "type": "string", "format": "uri" },
-          "industries": {
-            "type": "array",
-            "items": { "type": "string" }
+            "description": "Key features of this template"
           },
-          "demo_link": { "type": "string", "format": "uri", "description": "Direct link to the demo" }
+          "source": { "type": "string", "description": "Template source (merktop, demo, client, chatgpt)" }
         }
       },
       "Sector": {
@@ -338,11 +287,13 @@
           "description": { "type": "string" },
           "industry_ids": {
             "type": "array",
-            "items": { "type": "string" }
+            "items": { "type": "string" },
+            "description": "IDs of industries in this sector"
           },
           "industries": {
             "type": "array",
-            "items": { "$ref": "#/components/schemas/Industry" }
+            "items": { "$ref": "#/components/schemas/Industry" },
+            "description": "Full industry objects with counts"
           }
         }
       },

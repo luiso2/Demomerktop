@@ -433,6 +433,77 @@ app.get('/api/templates/:id', (req, res) => {
   }
 })
 
+// ========== SECTORS ENDPOINT ==========
+
+app.get('/api/sectors', (req, res) => {
+  const sectorDefs = [
+    { id: 'technology', name: 'Technology', icon: '⚡', description: 'AI, SaaS, and tech solutions', industry_ids: ['ai', 'saas', 'tech'] },
+    { id: 'services', name: 'Services', icon: '🏢', description: 'Professional and personal services', industry_ids: ['health', 'beauty', 'fitness', 'home-services', 'legal', 'finance'] },
+    { id: 'commerce', name: 'Commerce', icon: '🛒', description: 'E-commerce, automotive, and real estate', industry_ids: ['ecommerce', 'automotive', 'real-estate'] },
+    { id: 'creative', name: 'Creative', icon: '🎨', description: 'Creative industries and entertainment', industry_ids: ['creative', 'entertainment'] },
+  ]
+  const allIndustries = getAllIndustries()
+  const sectors = sectorDefs.map(s => ({
+    ...s,
+    industries: allIndustries.filter(ind => s.industry_ids.includes(ind.id)),
+  }))
+  res.json(sectors)
+})
+
+// ========== SEND DEMO EMAIL (for GPT Actions) ==========
+
+app.post('/api/send-demo', async (req, res) => {
+  const { email, template_id } = req.body
+
+  if (!email || !template_id) {
+    return res.status(400).json({ error: 'Both "email" and "template_id" are required' })
+  }
+
+  const template = getTemplate(template_id)
+  if (!template) {
+    return res.status(404).json({ error: 'Template not found' })
+  }
+
+  if (!resend) {
+    return res.status(500).json({ error: 'Email service not configured' })
+  }
+
+  try {
+    await resend.emails.send({
+      from: 'Merktop Demos <demos@merktop.com>',
+      to: email,
+      subject: `Your Demo: ${template.name} - Merktop`,
+      html: `
+        <div style="font-family: 'Segoe UI', Arial, sans-serif; max-width: 600px; margin: 0 auto; background: #0a0a0a; color: #ffffff; border-radius: 12px; overflow: hidden;">
+          <div style="background: linear-gradient(135deg, #6366f1, #8b5cf6); padding: 32px; text-align: center;">
+            <h1 style="margin: 0; font-size: 24px; color: #fff;">Merktop</h1>
+            <p style="margin: 8px 0 0; color: rgba(255,255,255,0.85); font-size: 14px;">Your interactive demo is ready</p>
+          </div>
+          <div style="padding: 32px;">
+            <h2 style="margin: 0 0 8px; font-size: 20px; color: #e2e8f0;">${template.name}</h2>
+            <p style="margin: 0 0 24px; color: #94a3b8; font-size: 14px; line-height: 1.6;">${template.description}</p>
+            <a href="${template.url}" style="display: inline-block; background: linear-gradient(135deg, #6366f1, #8b5cf6); color: #fff; text-decoration: none; padding: 14px 32px; border-radius: 8px; font-weight: 600; font-size: 16px;">
+              View Live Demo &rarr;
+            </a>
+            <p style="margin: 24px 0 0; color: #64748b; font-size: 12px;">Features: ${template.features.join(', ')}</p>
+          </div>
+          <div style="padding: 16px 32px; background: #111; text-align: center;">
+            <p style="margin: 0; color: #475569; font-size: 12px;">&copy; ${new Date().getFullYear()} Merktop. All rights reserved.</p>
+          </div>
+        </div>
+      `,
+    })
+
+    res.json({
+      success: true,
+      message: `Demo link for "${template.name}" sent to ${email}`,
+    })
+  } catch (error) {
+    console.error('Send demo email error:', error.message)
+    res.status(500).json({ error: error.message || 'Failed to send email' })
+  }
+})
+
 // ========== DEMO CONTROLLER (WebSocket) ==========
 
 // Create HTTP server
