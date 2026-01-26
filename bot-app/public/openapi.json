@@ -1,0 +1,357 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Merktop Demo Templates API",
+    "description": "API to browse, search, and share Merktop interactive demo templates across 14+ industries. Use this API to help users find the perfect website or dashboard template for their business.",
+    "version": "1.0.0"
+  },
+  "servers": [
+    {
+      "url": "https://bot.merktop.com",
+      "description": "Production"
+    }
+  ],
+  "paths": {
+    "/api/industries": {
+      "get": {
+        "operationId": "listIndustries",
+        "summary": "List all industries",
+        "description": "Returns all 14 industry categories with icons, descriptions, and template counts.",
+        "responses": {
+          "200": {
+            "description": "List of industries",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "industries": {
+                      "type": "array",
+                      "items": { "$ref": "#/components/schemas/Industry" }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/industries/{id}/templates": {
+      "get": {
+        "operationId": "getTemplatesByIndustry",
+        "summary": "Get templates for an industry",
+        "description": "Returns all templates belonging to a specific industry. Use the industry id from the /api/industries endpoint.",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "description": "Industry ID (e.g. 'ai', 'beauty', 'ecommerce', 'fitness', 'health', 'home services', 'legal', 'finance', 'automotive', 'real estate', 'creative', 'tech', 'entertainment', 'saas')",
+            "schema": { "type": "string" }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Templates for the industry",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "industry": { "$ref": "#/components/schemas/IndustryInfo" },
+                    "templates": {
+                      "type": "array",
+                      "items": { "$ref": "#/components/schemas/Template" }
+                    },
+                    "count": { "type": "integer" }
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Industry not found",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/Error" }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/templates": {
+      "get": {
+        "operationId": "listAllTemplates",
+        "summary": "List all templates",
+        "description": "Returns the full catalog of all available demo templates.",
+        "responses": {
+          "200": {
+            "description": "All templates",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "templates": {
+                      "type": "array",
+                      "items": { "$ref": "#/components/schemas/Template" }
+                    },
+                    "count": { "type": "integer" }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/templates/search": {
+      "get": {
+        "operationId": "searchTemplates",
+        "summary": "Search templates",
+        "description": "Search templates by name, description, or industry keywords.",
+        "parameters": [
+          {
+            "name": "q",
+            "in": "query",
+            "required": true,
+            "description": "Search query (e.g. 'restaurant', 'fitness', 'AI chat', 'legal')",
+            "schema": { "type": "string" }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Search results",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "query": { "type": "string" },
+                    "templates": {
+                      "type": "array",
+                      "items": { "$ref": "#/components/schemas/Template" }
+                    },
+                    "count": { "type": "integer" }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Missing query parameter",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/Error" }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/templates/{id}": {
+      "get": {
+        "operationId": "getTemplate",
+        "summary": "Get a specific template",
+        "description": "Returns full details of a single template including the demo link URL.",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "description": "Template ID (e.g. 'pharmacy', 'gym', 'lawyer', 'coffee')",
+            "schema": { "type": "string" }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Template details",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/TemplateDetail" }
+              }
+            }
+          },
+          "404": {
+            "description": "Template not found",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/Error" }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/sectors": {
+      "get": {
+        "operationId": "listSectors",
+        "summary": "List sectors with sub-industries",
+        "description": "Returns the 4 high-level sectors (Technology, Services, Commerce, Creative) with their sub-industries and template counts.",
+        "responses": {
+          "200": {
+            "description": "List of sectors",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "sectors": {
+                      "type": "array",
+                      "items": { "$ref": "#/components/schemas/Sector" }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/send-demo": {
+      "post": {
+        "operationId": "sendDemoEmail",
+        "summary": "Send demo link by email",
+        "description": "Sends an email with the demo link for a specific template. Requires the recipient email and template ID.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": ["email", "template_id"],
+                "properties": {
+                  "email": {
+                    "type": "string",
+                    "format": "email",
+                    "description": "Recipient email address"
+                  },
+                  "template_id": {
+                    "type": "string",
+                    "description": "Template ID to send (e.g. 'pharmacy', 'gym')"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Email sent successfully",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "success": { "type": "boolean" },
+                    "message": { "type": "string" }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Missing required fields",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/Error" }
+              }
+            }
+          },
+          "404": {
+            "description": "Template not found",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/Error" }
+              }
+            }
+          },
+          "500": {
+            "description": "Email sending failed",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/Error" }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "Industry": {
+        "type": "object",
+        "properties": {
+          "id": { "type": "string", "description": "Industry identifier" },
+          "name": { "type": "string", "description": "Display name" },
+          "icon": { "type": "string", "description": "Emoji icon" },
+          "description": { "type": "string", "description": "Short description" },
+          "count": { "type": "integer", "description": "Number of templates" }
+        }
+      },
+      "IndustryInfo": {
+        "type": "object",
+        "properties": {
+          "id": { "type": "string" },
+          "name": { "type": "string" },
+          "icon": { "type": "string" },
+          "description": { "type": "string" }
+        }
+      },
+      "Template": {
+        "type": "object",
+        "properties": {
+          "id": { "type": "string", "description": "Template identifier" },
+          "name": { "type": "string", "description": "Template display name" },
+          "description": { "type": "string", "description": "What this template does" },
+          "url": { "type": "string", "format": "uri", "description": "Live demo URL" },
+          "industries": {
+            "type": "array",
+            "items": { "type": "string" },
+            "description": "Industry tags"
+          }
+        }
+      },
+      "TemplateDetail": {
+        "type": "object",
+        "properties": {
+          "id": { "type": "string" },
+          "name": { "type": "string" },
+          "description": { "type": "string" },
+          "url": { "type": "string", "format": "uri" },
+          "industries": {
+            "type": "array",
+            "items": { "type": "string" }
+          },
+          "demo_link": { "type": "string", "format": "uri", "description": "Direct link to the demo" }
+        }
+      },
+      "Sector": {
+        "type": "object",
+        "properties": {
+          "id": { "type": "string" },
+          "name": { "type": "string" },
+          "icon": { "type": "string" },
+          "description": { "type": "string" },
+          "industry_ids": {
+            "type": "array",
+            "items": { "type": "string" }
+          },
+          "industries": {
+            "type": "array",
+            "items": { "$ref": "#/components/schemas/Industry" }
+          }
+        }
+      },
+      "Error": {
+        "type": "object",
+        "properties": {
+          "error": { "type": "string", "description": "Error message" }
+        }
+      }
+    }
+  }
+}
