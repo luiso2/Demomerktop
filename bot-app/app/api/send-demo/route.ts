@@ -2,8 +2,6 @@ import { Resend } from 'resend'
 import { templates } from '@/lib/templates'
 import { corsJson, corsOptions } from '@/lib/cors'
 
-const resend = new Resend(process.env.RESEND_API_KEY)
-
 export async function POST(request: Request) {
   try {
     const body = await request.json()
@@ -21,6 +19,7 @@ export async function POST(request: Request) {
       return corsJson({ error: 'Template not found' }, 404)
     }
 
+    const resend = new Resend(process.env.RESEND_API_KEY)
     await resend.emails.send({
       from: 'Merktop Demos <demos@merktop.com>',
       to: email,
