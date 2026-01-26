@@ -9,6 +9,16 @@ import { WidgetGrid } from './WidgetGrid'
 import { DemoPreview } from './DemoPreview'
 import { EmailCapture } from './EmailCapture'
 import { templates, getTemplatesByIndustry, getAllIndustries } from '@/lib/templates'
+import {
+  useIsChatGptApp,
+  useWidgetProps,
+  useWidgetState,
+  useMaxHeight,
+  useDisplayMode,
+  useSendMessage,
+  useOpenExternal,
+  useRequestDisplayMode,
+} from '@/app/hooks'
 
 type Message = {
   id: string
@@ -18,6 +28,19 @@ type Message = {
     type: 'cards' | 'pills' | 'grid' | 'demo' | 'email'
     data: any
   }
+}
+
+// Widget props received from ChatGPT MCP tool
+type WidgetPropsFromChatGPT = {
+  industries?: Array<{ id: string; name: string; icon: string }>
+  selectedIndustry?: string | null
+  templates?: typeof templates
+}
+
+// Widget state that persists across sessions
+type ChatWidgetState = {
+  messages: Message[]
+  currentFlow: 'initial' | 'exploring' | 'guiding' | 'demo'
 }
 
 const initialMessages: Message[] = [
@@ -41,10 +64,54 @@ const initialMessages: Message[] = [
 ]
 
 export function ChatBot() {
-  const [messages, setMessages] = useState<Message[]>(initialMessages)
+  // ChatGPT SDK hooks
+  const isChatGptApp = useIsChatGptApp()
+  const widgetProps = useWidgetProps<WidgetPropsFromChatGPT>({})
+  const [widgetState, setWidgetState] = useWidgetState<ChatWidgetState>({
+    messages: initialMessages,
+    currentFlow: 'initial',
+  })
+  const maxHeight = useMaxHeight()
+  const displayMode = useDisplayMode()
+  const sendMessage = useSendMessage()
+  const openExternal = useOpenExternal()
+  const requestDisplayMode = useRequestDisplayMode()
+
+  // Use widget state if in ChatGPT, otherwise use local state
+  const [messages, setMessages] = useState<Message[]>(
+    widgetState?.messages ?? initialMessages
+  )
   const [isTyping, setIsTyping] = useState(false)
-  const [currentFlow, setCurrentFlow] = useState<'initial' | 'exploring' | 'guiding' | 'demo'>('initial')
+  const [currentFlow, setCurrentFlow] = useState<'initial' | 'exploring' | 'guiding' | 'demo'>(
+    widgetState?.currentFlow ?? 'initial'
+  )
   const messagesEndRef = useRef<HTMLDivElement>(null)
+
+  // Sync state to ChatGPT widget state
+  useEffect(() => {
+    if (isChatGptApp) {
+      setWidgetState({ messages, currentFlow })
+    }
+  }, [messages, currentFlow, isChatGptApp, setWidgetState])
+
+  // Handle initial props from ChatGPT (e.g., pre-selected industry)
+  useEffect(() => {
+    if (widgetProps?.selectedIndustry && widgetProps.selectedIndustry !== currentFlow) {
+      const matchedTemplates = getTemplatesByIndustry(widgetProps.selectedIndustry)
+      if (matchedTemplates.length > 0) {
+        setMessages(prev => [
+          ...prev,
+          {
+            id: Date.now().toString(),
+            type: 'bot',
+            content: `Here are ${matchedTemplates.length} templates for ${widgetProps.selectedIndustry}:`,
+            widget: { type: 'grid', data: matchedTemplates }
+          }
+        ])
+        setCurrentFlow('demo')
+      }
+    }
+  }, [widgetProps?.selectedIndustry])
 
   const scrollToBottom = () => {
     messagesEndRef.current?.scrollIntoView({ behavior: 'smooth' })
@@ -257,6 +324,10 @@ export function ChatBot() {
 
       case 'view_demo':
         addMessage({ type: 'user', content: `View demo: ${data.name}` })
+        // Notify ChatGPT about template selection
+        if (isChatGptApp) {
+          sendMessage(`User selected template: ${data.name} (${data.id})`)
+        }
         await simulateBotResponse({
           type: 'bot',
           content: '',
@@ -315,8 +386,109 @@ export function ChatBot() {
     }
   }
 
+  // Handle external link clicks
+  const handleExternalLink = (href: string) => {
+    if (isChatGptApp) {
+      openExternal(href)
+    } else {
+      window.open(href, '_blank', 'noopener,noreferrer')
+    }
+  }
+
+  // Handle fullscreen toggle
+  const handleFullscreenToggle = async () => {
+    if (displayMode === 'fullscreen') {
+      await requestDisplayMode('inline')
+    } else {
+      await requestDisplayMode('fullscreen')
+    }
+  }
+
+  // Listen for postMessage commands from parent (ChatGPT widget)
+  useEffect(() => {
+    const handlePostMessage = (event: MessageEvent) => {
+      // Accept messages from ChatGPT domains or any parent
+      const allowedOrigins = [
+        'https://chatgpt.com',
+        'https://chat.openai.com',
+        window.location.origin,
+      ]
+
+      // For embedded iframes, also accept messages from parent
+      const isFromParent = event.source === window.parent
+      const isAllowedOrigin = allowedOrigins.some(origin =>
+        event.origin.includes(origin.replace('https://', ''))
+      )
+
+      if (!isFromParent && !isAllowedOrigin) {
+        return
+      }
+
+      const { type, action, data } = event.data || {}
+
+      if (type === 'merktop_command') {
+        console.log('[Merktop Bot] Received command:', action, data)
+
+        // Execute the action
+        handleWidgetAction(action, data)
+
+        // Send acknowledgment back
+        if (event.source && typeof (event.source as Window).postMessage === 'function') {
+          (event.source as Window).postMessage({
+            type: 'merktop_response',
+            action,
+            status: 'executed',
+            timestamp: Date.now()
+          }, event.origin)
+        }
+      }
+    }
+
+    window.addEventListener('message', handlePostMessage)
+
+    // Notify parent that bot is ready to receive commands
+    if (window.parent !== window) {
+      window.parent.postMessage({
+        type: 'merktop_ready',
+        availableActions: [
+          'explore_all',
+          'guide_me',
+          'sector_tech',
+          'sector_services',
+          'sector_retail',
+          'sector_health',
+          'show_ai',
+          'show_saas',
+          'show_tech',
+          'show_legal',
+          'show_finance',
+          'show_home_services',
+          'show_creative',
+          'show_ecommerce',
+          'show_beauty',
+          'show_automotive',
+          'show_fitness',
+          'show_health',
+          'show_real_estate',
+          'show_entertainment',
+          'back_to_start'
+        ]
+      }, '*')
+    }
+
+    return () => {
+      window.removeEventListener('message', handlePostMessage)
+    }
+  }, [handleWidgetAction])
+
   return (
-    <div className="fixed inset-0 flex flex-col safe-area-inset-top safe-area-inset-bottom">
+    <div
+      className="fixed inset-0 flex flex-col safe-area-inset-top safe-area-inset-bottom"
+      style={{
+        maxHeight: maxHeight ? `${maxHeight}px` : undefined,
+        height: displayMode === 'fullscreen' ? (maxHeight ? `${maxHeight}px` : '100vh') : undefined,
+      }}
+    >
       {/* Background Image */}
       <div
         className="absolute inset-0 bg-cover bg-center bg-no-repeat"
@@ -325,9 +497,22 @@ export function ChatBot() {
         <div className="absolute inset-0 bg-black/20" />
       </div>
 
+      {/* Fullscreen toggle button (only in ChatGPT) */}
+      {isChatGptApp && displayMode !== 'fullscreen' && (
+        <button
+          aria-label="Enter fullscreen"
+          className="fixed top-4 right-4 z-50 rounded-full bg-white/90 text-slate-700 shadow-lg p-2.5 hover:bg-white transition-colors cursor-pointer"
+          onClick={handleFullscreenToggle}
+        >
+          <svg className="w-5 h-5" fill="none" stroke="currentColor" strokeWidth={1.5} viewBox="0 0 24 24">
+            <path strokeLinecap="round" strokeLinejoin="round" d="M3.75 3.75v4.5m0-4.5h4.5m-4.5 0L9 9M3.75 20.25v-4.5m0 4.5h4.5m-4.5 0L9 15M20.25 3.75h-4.5m4.5 0v4.5m0-4.5L15 9m5.25 11.25h-4.5m4.5 0v-4.5m0 4.5L15 15" />
+          </svg>
+        </button>
+      )}
+
       {/* Header - Mobile optimized */}
       <header data-tour="chat-header" className="relative z-10 flex items-center justify-between px-3 sm:px-6 py-3 sm:py-4">
-        <a href="https://merktop.com" target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 sm:gap-3 hover:opacity-80 transition-opacity">
+        <button onClick={() => handleExternalLink('https://merktop.com')} className="flex items-center gap-2 sm:gap-3 hover:opacity-80 transition-opacity">
           <img
             src="/logo.png"
             alt="Merktop"
@@ -337,7 +522,7 @@ export function ChatBot() {
             <h1 className="text-base sm:text-lg font-semibold text-white">Merktop</h1>
             <p className="text-[10px] sm:text-xs text-white/70">AI Template Assistant</p>
           </div>
-        </a>
+        </button>
         <div className="flex items-center gap-1.5 sm:gap-2">
           <span className="flex h-2 w-2 rounded-full bg-green-400 animate-pulse" />
           <span className="text-xs sm:text-sm text-white">Online</span>
@@ -413,14 +598,12 @@ export function ChatBot() {
       {/* Footer - Mobile optimized */}
       <footer className="relative z-10 border-t border-gray-200/50 bg-white/50 backdrop-blur-xl px-3 sm:px-6 py-3 sm:py-4">
         <div className="mx-auto max-w-3xl flex items-center justify-between">
-          <a
-            href="https://merktop.com"
-            target="_blank"
-            rel="noopener noreferrer"
+          <button
+            onClick={() => handleExternalLink('https://merktop.com')}
             className="text-[10px] sm:text-xs text-black hover:text-gray-700 transition-colors"
           >
             Powered by <span className="font-semibold">Merktop</span>
-          </a>
+          </button>
           <button
             onClick={() => handleWidgetAction('back_to_start')}
             className="text-[10px] sm:text-xs text-blue-600 hover:text-blue-700 font-medium px-2 py-1"
