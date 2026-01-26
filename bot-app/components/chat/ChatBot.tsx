@@ -404,6 +404,21 @@ export function ChatBot() {
     }
   }
 
+  // Check URL params for initial action (from ChatGPT widget)
+  useEffect(() => {
+    const urlParams = new URLSearchParams(window.location.search)
+    const initialAction = urlParams.get('action')
+
+    if (initialAction) {
+      console.log('[Merktop Bot] Initial action from URL:', initialAction)
+      // Small delay to ensure component is fully mounted
+      const timer = setTimeout(() => {
+        handleWidgetAction(initialAction)
+      }, 500)
+      return () => clearTimeout(timer)
+    }
+  }, []) // Run only once on mount
+
   // Listen for postMessage commands from parent (ChatGPT widget)
   useEffect(() => {
     const handlePostMessage = (event: MessageEvent) => {
