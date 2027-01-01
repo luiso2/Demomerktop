@@ -191,7 +191,7 @@ export function LocationsSidebar({
       <SidebarFooter className="px-2.5 pb-3">
         <div className="group-data-[collapsible=icon]:hidden space-y-3">
           <p className="text-center text-[11px] text-muted-foreground">
-            Powered by Merktop
+            <a href="https://merktopai.com" target="_blank" rel="noopener noreferrer">Powered by Merktop AI</a>
           </p>
           <div className="flex flex-col gap-2 rounded-lg border p-4 text-sm w-full bg-background">
             <div className="text-balance text-lg font-semibold leading-tight">

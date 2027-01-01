@@ -614,10 +614,10 @@ export function ChatBot() {
       <footer className="relative z-10 border-t border-gray-200/50 bg-white/50 backdrop-blur-xl px-3 sm:px-6 py-3 sm:py-4">
         <div className="mx-auto max-w-3xl flex items-center justify-between">
           <button
-            onClick={() => handleExternalLink('https://merktop.com')}
+            onClick={() => handleExternalLink('https://merktopai.com')}
             className="text-[10px] sm:text-xs text-black hover:text-gray-700 transition-colors"
           >
-            Powered by <span className="font-semibold">Merktop</span>
+            Powered by <span className="font-semibold">Merktop AI</span>
           </button>
           <button
             onClick={() => handleWidgetAction('back_to_start')}
